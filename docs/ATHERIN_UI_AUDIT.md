@@ -1,5 +1,76 @@
 # Atherin — UI / Technical Audit
 
+_Audit 3 (dark futuristic transformation) is at the top. Audits 2 and 1 follow, kept for history._
+
+---
+
+# Audit 3 — Dark futuristic transformation & motion upgrade
+
+_Date: 2026-12-08 · Baseline: `main` @ 63b3a4b (rounds 1 and 2 merged)._
+
+## A3.1 What exists (kept)
+
+| Area | State | Decision |
+| --- | --- | --- |
+| Architecture | Vite + React 18 + TS + Tailwind + shadcn. Pages are lazy-loaded through `SiteLayout`; all content lives in `src/data/*` | **Keep.** Visual layer only |
+| Routes | `/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact`, 404, plus legacy hash redirects | **Keep unchanged** |
+| Business logic | Contact form (endpoint POST, honest mailto/WhatsApp handoff, honeypot, prefill), plan → contact prefill, Client Area link | **Keep unchanged.** Restyle only |
+| 3D | Vanilla three.js scene kit (`src/three/scene.ts`), a lazy hero runtime on capable desktops, pre-rendered WebP stills elsewhere, offline renderer `scripts/render-3d` | **Keep the architecture.** Re-light and re-model for a dark stage |
+| Motion | `Reveal` (IntersectionObserver), `useTilt`, `useMagnetic`, scan line, trace, status dot; global reduced-motion rule | **Extend.** No animation library needed |
+| Logo | `logo-light.png` (white wordmark + violet mark) already exists | Use the light variant everywhere; the violet mark now fits the gradient palette |
+
+## A3.2 Design weaknesses (why it reads "ordinary")
+
+1. **Light-first canvas.** #F7F7F5 paper with charcoal text and one charcoal section per page reads like a conventional agency template. The brief requires dark-first.
+2. **Single-accent palette.** Orange is the only colour. There are no gradients, no lighting, and no colour in the 3D, so nothing feels cinematic.
+3. **Conservative typography.** One sans family at one weight range. The hero is large but polite. There is no contrast in typeface, no italics, no gradient emphasis and no animated text entrance.
+4. **3D lit for a white page.** A neutral RoomEnvironment gives grey reflections. Against a dark canvas the chrome would look flat. It needs coloured (orange/violet/pink) reflections and rim light.
+5. **Section sameness.** Services, Why, Tech and Portfolio are all "heading + grid of rounded cards". The rhythm is predictable.
+6. **Motion is entrance-only.** Every section uses the same fade-up. There is no scroll-linked storytelling, ambient motion, cursor light or page transitions.
+7. **Tech stack** is a static logo grid with little presence.
+8. **Portfolio** has no projects yet (correctly, since nothing is invented). The fallback is a static image grid with no interaction.
+9. **Process** is a horizontal row of six equal items. The line draws in once and has no scroll relationship.
+10. **CTA and footer** are tidy but not memorable. There is no signature brand moment at the end of the page.
+11. **Header** is a light glass bar. It needs a transparent dark treatment that condenses on scroll, and a dark dropdown.
+12. **Tokens** are named for a light system (`paper`, `ink`, `silver`), so a "dark mode" would mean inverting semantics everywhere. Cleaner to replace them with explicit dark surface, text and aura tokens.
+
+## A3.3 Plan
+
+1. **Tokens.** Replace `paper/ink/silver/ember` with:
+   - `night` surfaces: #09090D, #111116, #17171F, #20202A, border #30303B
+   - `mist` text: #F5F5F7, #A3A3B0, #737380
+   - `flare` orange: #FF743D
+   - `aura` gradient stops: violet, pink, electric blue
+   - Plus gradient presets, glow shadows, motion timings, and shadcn variables remapped to dark.
+2. **Typography.**
+   - Inter Tight at heavier weights for oversized uppercase display type.
+   - Add **Instrument Serif italic** (one Google Fonts style, no package) for selected italic keywords.
+   - Animated gradient text and a masked line-by-line headline entrance.
+3. **3D.**
+   - Smooth chrome sphere core inside a wireframe orbital shell, rings, glass shards, particles.
+   - A custom PMREM environment of emissive orange, violet, pink and blue panels for coloured reflections.
+   - Re-render all stills with the new lighting.
+4. **Motion system.**
+   - Ambient gradient orbs, a drifting grid and a cursor-following spotlight (CSS variables, one listener).
+   - Spotlight glowing borders on cards.
+   - Scroll-progress hook for scroll-linked effects: hero parallax, word-by-word statement highlight, process timeline fill.
+   - Infinite logo marquee, route-change transition.
+   - All of it is disabled under reduced motion.
+5. **Sections.** Give each section its own layout:
+   - Services: bento cards with per-group colour light
+   - Why: scroll-highlighted statement plus value list plus security console
+   - Tech: dual marquee plus grouped index
+   - Portfolio: hover-preview list, with no fabricated projects
+   - Process: sticky, scroll-filled vertical timeline
+   - CTA: cinematic gradient type with the 3D core
+   - Footer: giant outlined wordmark
+6. **Inner pages and components.** Restyle every page and the form for dark. No logic changes.
+7. **QA.** Run build, lint, route × viewport sweep, functional checks, the endpoint test, axe and reduced-motion checks. Then the report.
+
+Reference sites (web.programming-hero.com, finite.global) were again unreachable from the build environment (DNS blocked). I worked from the brief's description of them and copied nothing.
+
+---
+
 This document holds two audits. **Audit 2** (below) was written before the 3D polish & refinement round. **Audit 1** (further down) documents the original Lovable template and drove the first redesign (PR #1, merged).
 
 ---
