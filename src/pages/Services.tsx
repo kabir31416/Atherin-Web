@@ -4,62 +4,74 @@ import { Button } from "@/components/ui/button";
 import CTASection from "@/components/common/CTASection";
 import PageHero from "@/components/common/PageHero";
 import Reveal from "@/components/common/Reveal";
-import { serviceCategories, services } from "@/data/services";
+import { serviceGroups, servicesInGroup } from "@/data/services";
+import { site } from "@/data/site";
 import { usePageMeta } from "@/hooks/use-page-meta";
+import { cn } from "@/lib/utils";
 
 const Services = () => {
   usePageMeta({
     title: "Services",
     description:
-      "Website, web application, Android & iOS app and custom software development, WordPress, domains, hosting, server management, e-commerce, automation, ERP, UI/UX and support.",
+      "Software development, websites, web apps, WordPress, e-commerce, Android & iOS apps, domains, hosting, server management, business automation, ERP systems, UI/UX and support.",
     path: "/services",
   });
 
   return (
     <>
       <PageHero
-        eyebrow="Services"
+        visual="/3d/modules.webp"
+        eyebrow="Solutions"
         title={
           <>
             Everything you need to build, launch and grow<span className="text-ember-500">.</span>
           </>
         }
-        description="Development, infrastructure and business solutions — delivered by one team that understands how every piece fits together."
+        description="Six disciplines delivered by one team that understands how every piece fits together — from the first line of code to the server it runs on."
       >
-        <nav aria-label="Service categories" className="flex flex-wrap gap-2">
-          {serviceCategories.map((c) => (
+        <nav aria-label="Service groups" className="flex flex-wrap gap-2">
+          {serviceGroups.map((g) => (
             <a
-              key={c.id}
-              href={`#${c.id}`}
+              key={g.id}
+              href={`#${g.id}`}
               className="inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-ink-900"
             >
-              <span className="font-mono text-[11px] text-silver-500">{c.index}</span>
-              {c.title}
+              <span className="font-mono text-[11px] text-silver-500">{g.index}</span>
+              {g.title}
             </a>
           ))}
         </nav>
       </PageHero>
 
-      {serviceCategories.map((category, ci) => {
-        const items = services.filter((s) => s.category === category.id);
+      {serviceGroups.map((group, gi) => {
+        const items = servicesInGroup(group.id);
         return (
           <section
-            key={category.id}
-            id={category.id}
-            className={ci % 2 === 0 ? "section border-t border-ink-900/[0.08] bg-white" : "section border-t border-ink-900/[0.08]"}
-            aria-labelledby={`${category.id}-title`}
+            key={group.id}
+            id={group.id}
+            className={cn("section border-t border-ink-900/[0.08]", gi % 2 === 0 ? "bg-white" : "")}
+            aria-labelledby={`${group.id}-title`}
           >
             <div className="container-site grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
               <Reveal className="lg:col-span-4">
-                <div className="lg:sticky lg:top-32">
+                <div className="lg:sticky lg:top-28">
                   <span className="eyebrow">
                     <span className="eyebrow-dot" aria-hidden="true" />
-                    <span className="text-ink-900">{category.index}</span> / Category
+                    <span className="text-ink-900">{group.index}</span> / Solution
                   </span>
-                  <h2 id={`${category.id}-title`} className="mt-5 text-display-lg text-ink-900">
-                    {category.title}
+                  <h2 id={`${group.id}-title`} className="mt-5 text-display-lg text-ink-900">
+                    {group.title}
                   </h2>
-                  <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">{category.intro}</p>
+                  <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">{group.intro}</p>
+                  <img
+                    src={group.image}
+                    alt={group.imageAlt}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="mt-6 h-56 w-56 object-contain lg:-ml-4 lg:h-72 lg:w-72"
+                  />
                 </div>
               </Reveal>
 
@@ -74,7 +86,7 @@ const Services = () => {
                       >
                         <div>
                           <div className="flex items-center gap-4">
-                            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-white">
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink-900 text-white transition-colors duration-500 group-hover:bg-ember-500 group-hover:text-ink-900">
                               <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                             </span>
                             <h3 className="text-2xl text-ink-900">{service.title}</h3>
@@ -91,7 +103,7 @@ const Services = () => {
                           <li className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-500">Includes</li>
                           {service.deliverables.map((d) => (
                             <li key={d} className="flex items-start gap-2.5 text-[15px] text-ink-700">
-                              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ember-600" aria-hidden="true" />
+                              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ember" aria-hidden="true" />
                               {d}
                             </li>
                           ))}
@@ -100,7 +112,7 @@ const Services = () => {
                     </Reveal>
                   );
                 })}
-                {category.id === "infrastructure" && (
+                {group.id === "cloud" && (
                   <Reveal>
                     <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-ink-900/15 p-7 sm:flex-row sm:items-center">
                       <p className="text-[15px] text-ink-700">Looking for hosting prices or to manage an existing service?</p>
@@ -109,7 +121,7 @@ const Services = () => {
                           <Link to="/pricing">Hosting plans</Link>
                         </Button>
                         <Button asChild size="sm" variant="outline">
-                          <a href="https://client.atherin.cc/">Client Area</a>
+                          <a href={site.clientAreaUrl}>Client Area</a>
                         </Button>
                       </div>
                     </div>

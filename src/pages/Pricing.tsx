@@ -22,6 +22,7 @@ const Pricing = () => {
   return (
     <>
       <PageHero
+        visual="/3d/globe.webp"
         eyebrow="Hosting plans"
         title={
           <>

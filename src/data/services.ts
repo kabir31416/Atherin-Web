@@ -14,49 +14,85 @@ import {
   Workflow,
 } from "lucide-react";
 
-export type ServiceCategoryId = "development" | "infrastructure" | "business" | "design-support";
+export type ServiceGroupId = "software" | "web" | "mobile" | "cloud" | "automation" | "enterprise";
 
 export interface Service {
   slug: string;
   title: string;
   icon: LucideIcon;
-  category: ServiceCategoryId;
+  group: ServiceGroupId;
   summary: string;
   description: string;
   deliverables: string[];
 }
 
-export interface ServiceCategory {
-  id: ServiceCategoryId;
+export interface ServiceGroup {
+  id: ServiceGroupId;
   index: string;
   title: string;
+  /** One-line summary for menus */
+  tagline: string;
   intro: string;
+  /** Pre-rendered 3D illustration in /public/3d */
+  image: string;
+  imageAlt: string;
 }
 
-export const serviceCategories: ServiceCategory[] = [
+/** The six service groups — the primary way services are organised. */
+export const serviceGroups: ServiceGroup[] = [
   {
-    id: "development",
+    id: "software",
     index: "01",
-    title: "Development",
-    intro: "Websites, web apps, mobile apps and bespoke software — engineered to be fast, secure and easy to grow.",
+    title: "Software Development",
+    tagline: "Custom software, UI/UX and long-term support",
+    intro: "Bespoke software designed around how your business works — planned, designed, tested and supported for the long run.",
+    image: "/3d/modules.webp",
+    imageAlt: "Chrome modules connected by metal rods, one highlighted in orange",
   },
   {
-    id: "infrastructure",
+    id: "web",
     index: "02",
-    title: "Infrastructure",
-    intro: "The foundations your product runs on: your domain, reliable hosting and well-managed servers.",
+    title: "Web & Digital Experiences",
+    tagline: "Websites, web apps, WordPress and e-commerce",
+    intro: "Fast, secure websites, web applications and online stores that look sharp and turn visitors into customers.",
+    image: "/3d/browser.webp",
+    imageAlt: "Floating chrome browser window with interface blocks",
   },
   {
-    id: "business",
+    id: "mobile",
     index: "03",
-    title: "Business Solutions",
-    intro: "Systems that sell, save time and give you control — from online stores to automation and internal tools.",
+    title: "Mobile Applications",
+    tagline: "Android & iOS apps from one codebase",
+    intro: "Mobile apps that feel at home on every device — from first MVP to full product and store release.",
+    image: "/3d/phone.webp",
+    imageAlt: "Chrome smartphone showing an app interface",
   },
   {
-    id: "design-support",
+    id: "cloud",
     index: "04",
-    title: "Design & Care",
-    intro: "Interfaces people enjoy using, and ongoing support so everything keeps running after launch.",
+    title: "Cloud, Domain & Hosting",
+    tagline: "Domains, NVMe hosting and server management",
+    intro: "The infrastructure your product runs on: the right domain, fast hosting and well-managed servers.",
+    image: "/3d/globe.webp",
+    imageAlt: "Dark globe with silver grid lines and an orbiting ring",
+  },
+  {
+    id: "automation",
+    index: "05",
+    title: "Business Automation",
+    tagline: "Workflows, integrations and automated reports",
+    intro: "Connect the tools you already use and automate repetitive work, so your team can focus on what matters.",
+    image: "/3d/flow.webp",
+    imageAlt: "Chrome nodes linked by a metal pipeline with orange pulses",
+  },
+  {
+    id: "enterprise",
+    index: "06",
+    title: "Custom Enterprise Solutions",
+    tagline: "ERP and management systems built for you",
+    intro: "Secure, role-based management systems for inventory, sales, HR and reporting — engineered around your operations.",
+    image: "/3d/shield.webp",
+    imageAlt: "Chrome shield with an orange padlock at its core",
   },
 ];
 
@@ -65,7 +101,7 @@ export const services: Service[] = [
     slug: "web-development",
     title: "Website Development",
     icon: Globe2,
-    category: "development",
+    group: "web",
     summary: "Custom, responsive websites that load fast and turn visitors into customers.",
     description:
       "From company websites to landing pages, we design and build custom sites with clean code, strong SEO foundations and content you can manage yourself.",
@@ -75,7 +111,7 @@ export const services: Service[] = [
     slug: "web-applications",
     title: "Web Application Development",
     icon: MonitorSmartphone,
-    category: "development",
+    group: "web",
     summary: "Dashboards, portals and SaaS products built on modern, scalable stacks.",
     description:
       "We turn complex workflows into focused web applications — customer portals, booking systems, dashboards and SaaS platforms with secure authentication and clean APIs.",
@@ -85,7 +121,7 @@ export const services: Service[] = [
     slug: "mobile-apps",
     title: "Android & iOS Apps",
     icon: Smartphone,
-    category: "development",
+    group: "mobile",
     summary: "Native-quality mobile apps for Android and iOS from a single codebase.",
     description:
       "We build mobile apps that feel at home on every device — from MVPs to full products — and help you publish them to Google Play and the App Store.",
@@ -95,7 +131,7 @@ export const services: Service[] = [
     slug: "custom-software",
     title: "Custom Software",
     icon: Code2,
-    category: "development",
+    group: "software",
     summary: "Software shaped around how your business actually works.",
     description:
       "When off-the-shelf tools don't fit, we design and build software around your processes — with documentation, testing and room to scale.",
@@ -105,7 +141,7 @@ export const services: Service[] = [
     slug: "wordpress",
     title: "WordPress Development",
     icon: LayoutTemplate,
-    category: "development",
+    group: "web",
     summary: "Custom WordPress themes, plugins and sites that are easy to edit.",
     description:
       "Tailored WordPress builds with custom themes and plugins, tuned for speed and security, so your team can update content without touching code.",
@@ -115,7 +151,7 @@ export const services: Service[] = [
     slug: "domain-registration",
     title: "Domain Registration",
     icon: Globe2,
-    category: "infrastructure",
+    group: "cloud",
     summary: "Find, register and manage the right domain for your brand.",
     description:
       "Register new domains or transfer existing ones and manage DNS, renewals and billing from the Atherin client area.",
@@ -125,7 +161,7 @@ export const services: Service[] = [
     slug: "web-hosting",
     title: "Web Hosting",
     icon: Server,
-    category: "infrastructure",
+    group: "cloud",
     summary: "Fast NVMe hosting on LiteSpeed with free SSL included.",
     description:
       "Hosting plans built on NVMe storage and LiteSpeed web servers, with free SSL, unlimited bandwidth and support for Python, Node.js and Ruby.",
@@ -135,7 +171,7 @@ export const services: Service[] = [
     slug: "server-management",
     title: "Server Management",
     icon: ServerCog,
-    category: "infrastructure",
+    group: "cloud",
     summary: "Set-up, deployment and upkeep of your servers and environments.",
     description:
       "We configure, deploy and maintain servers for your applications — environments, SSL, backups, updates and monitoring — so you can focus on the product.",
@@ -145,7 +181,7 @@ export const services: Service[] = [
     slug: "ecommerce",
     title: "E-commerce Solutions",
     icon: ShoppingBag,
-    category: "business",
+    group: "web",
     summary: "Online stores with smooth checkout, payments and order management.",
     description:
       "We build online stores that are easy to shop and easy to run — product catalogues, payment gateway integration, inventory and order management.",
@@ -155,7 +191,7 @@ export const services: Service[] = [
     slug: "business-automation",
     title: "Business Automation",
     icon: Workflow,
-    category: "business",
+    group: "automation",
     summary: "Automate repetitive work and connect the tools you already use.",
     description:
       "We identify repetitive tasks and automate them — integrating your tools, generating reports and connecting data so your team saves hours every week.",
@@ -165,7 +201,7 @@ export const services: Service[] = [
     slug: "erp-management-systems",
     title: "Custom ERP & Management Systems",
     icon: Boxes,
-    category: "business",
+    group: "enterprise",
     summary: "Inventory, HR, billing and operations — in one system built for you.",
     description:
       "Management systems designed around your operations: inventory, sales, accounts, HR and reporting, with role-based access for your team.",
@@ -175,7 +211,7 @@ export const services: Service[] = [
     slug: "ui-ux-design",
     title: "UI/UX Design",
     icon: Palette,
-    category: "design-support",
+    group: "software",
     summary: "Research-led interfaces that are clear, consistent and on-brand.",
     description:
       "From wireframes to polished interfaces and design systems, we design products that are intuitive to use and consistent across every screen.",
@@ -185,7 +221,7 @@ export const services: Service[] = [
     slug: "maintenance-support",
     title: "Maintenance & Technical Support",
     icon: LifeBuoy,
-    category: "design-support",
+    group: "software",
     summary: "Updates, fixes and improvements that keep your product healthy.",
     description:
       "After launch we stay with you — security updates, bug fixes, backups, performance checks and new features as your business grows.",
@@ -193,13 +229,4 @@ export const services: Service[] = [
   },
 ];
 
-/** Services highlighted on the home page overview */
-export const featuredServiceSlugs = [
-  "web-development",
-  "web-applications",
-  "mobile-apps",
-  "custom-software",
-  "ecommerce",
-  "business-automation",
-];
-
+export const servicesInGroup = (id: ServiceGroupId) => services.filter((s) => s.group === id);

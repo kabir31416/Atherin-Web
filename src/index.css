@@ -9,8 +9,8 @@
 ------------------------------------------------------------------- */
 @layer base {
   :root {
-    --background: 60 11% 95.5%;      /* paper  #F5F5F2 */
-    --foreground: 240 8% 5%;         /* ink    #0B0B0D */
+    --background: 60 9% 96.5%;       /* paper  #F7F7F5 */
+    --foreground: 0 0% 7%;           /* ink    #111111 */
 
     --card: 0 0% 100%;
     --card-foreground: 240 8% 5%;
@@ -24,17 +24,17 @@
     --secondary-foreground: 240 8% 5%;
 
     --muted: 60 7% 92%;
-    --muted-foreground: 240 4% 34%;   /* passes AA on paper & white */
+    --muted-foreground: 0 0% 36%;     /* #5C5C5C — 6.2:1 on paper */
 
-    --accent: 16 87% 53%;            /* ember  #F0561D */
-    --accent-foreground: 0 0% 100%;
+    --accent: 22 80% 55%;             /* ember  #E87532 */
+    --accent-foreground: 0 0% 7%;
 
     --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 5% 87%;
-    --input: 240 5% 84%;
-    --ring: 16 87% 53%;
+    --border: 60 3% 88%;
+    --input: 60 2% 80%;
+    --ring: 22 80% 55%;
 
     --radius: 1rem;
 
@@ -45,7 +45,7 @@
     --sidebar-accent: 60 7% 92%;
     --sidebar-accent-foreground: 240 8% 5%;
     --sidebar-border: 240 5% 87%;
-    --sidebar-ring: 16 87% 53%;
+    --sidebar-ring: 22 80% 55%;
 
     --header-h: 72px;
   }
@@ -77,12 +77,12 @@
   }
 
   ::selection {
-    background: #f0561d;
-    color: #fff;
+    background: #e87532;
+    color: #111;
   }
 
   :focus-visible {
-    outline: 2px solid #f0561d;
+    outline: 2px solid #e87532;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -137,8 +137,8 @@
   /* Hairline grids */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(11, 11, 13, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(11, 11, 13, 0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .bg-grid-dark {
@@ -168,7 +168,7 @@
 
   /* Header glass */
   .glass-header {
-    background: rgba(245, 245, 242, 0.78);
+    background: rgba(247, 247, 245, 0.8);
     backdrop-filter: saturate(160%) blur(14px);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
   }
@@ -220,18 +220,109 @@
     text-wrap: balance;
   }
   .text-ember {
-    color: #c2410c; /* text-safe ember (AA on paper/white) */
+    color: #a84a15; /* text-safe burnt orange — 5.4:1 on paper */
   }
 }
 
-/* Used via inline `animation` in HeroVisual (not through Tailwind utilities) */
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
+/* ------------------------------------------------------------------
+   Technical / security accents (used sparingly)
+------------------------------------------------------------------- */
+@layer components {
+  /* Thin horizontal sweep — "scanning" */
+  .scan-line {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 117, 50, 0.85), transparent);
+    box-shadow: 0 0 12px rgba(232, 117, 50, 0.45);
+    animation: scan 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    pointer-events: none;
+  }
+
+  /* Circuit trace drawn on reveal (pair with .reveal on an ancestor) */
+  .trace path,
+  .trace line {
+    stroke-dasharray: var(--len, 400);
+    stroke-dashoffset: var(--len, 400);
+    transition: stroke-dashoffset 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+  .is-visible .trace path,
+  .is-visible .trace line,
+  .trace.is-visible path,
+  .trace.is-visible line {
+    stroke-dashoffset: 0;
+  }
+
+  /* Status dot with radar ping */
+  .status-dot {
+    position: relative;
+    display: inline-block;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* 3D tilt card (paired with useTilt) */
+  .tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .tilt-pop {
+    transform: translateZ(40px);
+  }
+
+  /* Silver hairline used on dark surfaces */
+  .hairline-dark {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Faint encrypted-text texture */
+  .cipher {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+    word-break: break-all;
+    color: rgba(255, 255, 255, 0.07);
+    min-height: calc(1.9em + 2rem);
+    user-select: none;
+  }
+  /* Decorative: rendered as generated content so it stays out of the text layer. */
+  .cipher::before {
+    content: attr(data-cipher);
   }
 }
-@keyframes orbit-reverse {
-  to {
-    transform: rotate(-360deg);
+
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }

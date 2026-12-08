@@ -18,7 +18,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
           <div className="starfield absolute inset-0 -z-10 opacity-50" aria-hidden="true" />
           <div
             className="absolute -right-24 -top-24 -z-10 h-64 w-64 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(240,86,29,0.35), transparent 65%)" }}
+            style={{ background: "radial-gradient(circle, rgba(232,117,50,0.3), transparent 65%)" }}
             aria-hidden="true"
           />
         </>
@@ -26,7 +26,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
       <div className="flex items-center justify-between">
         <h3 className={cn("text-xl", dark ? "text-white" : "text-ink-900")}>{plan.name}</h3>
         {dark && (
-          <span className="rounded-full bg-ember-700 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
+          <span className="rounded-full bg-ember-500 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-900">
             Most popular
           </span>
         )}
@@ -43,7 +43,7 @@ const PlanCard = ({ plan }: { plan: Plan }) => {
       <ul className={cn("mt-8 flex-1 space-y-3 border-t pt-8", dark ? "border-white/10" : "border-ink-900/10")}>
         {plan.features.map((f) => (
           <li key={f} className={cn("flex items-start gap-3 text-[15px]", dark ? "text-silver-200" : "text-ink-700")}>
-            <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-ember-400" : "text-ember-600")} aria-hidden="true" />
+            <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-ember-400" : "text-ember")} aria-hidden="true" />
             {f}
           </li>
         ))}

@@ -22,6 +22,7 @@ const Contact = () => {
   return (
     <>
       <PageHero
+        visual="/3d/phone.webp"
         eyebrow="Contact"
         title={
           <>

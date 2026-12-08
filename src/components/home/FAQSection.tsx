@@ -9,7 +9,7 @@ const FAQSection = () => (
     <div className="container-site grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <SectionHeading
-          index="07"
+          index="06"
           eyebrow="FAQ"
           title={<span id="faq-title">Questions, answered.</span>}
           description={

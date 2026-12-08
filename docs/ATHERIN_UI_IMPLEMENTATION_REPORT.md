@@ -161,3 +161,105 @@ Lighthouse was not run: the CLI isn't installed in this environment and the site
 9. **Two lockfiles** (`package-lock.json` and `bun.lockb`): keep the one your deploy uses.
 10. **SPA fallback:** make sure the host serves `index.html` for `/services`, `/about` and the other routes. Lovable hosting, Netlify, Vercel and Cloudflare Pages do this by default or with a one-line rule.
 11. The legal pages (privacy, terms) that the old footer linked to as `#` don't exist. Add them if required for your market.
+
+---
+
+# Round 2: 3D polish & refinement
+
+_Date: 2026-12-08 · Branch: `claude/youthful-einstein-cp4ti7`. Audit: "Audit 2" in [`ATHERIN_UI_AUDIT.md`](ATHERIN_UI_AUDIT.md)._
+
+## R2.1 Summary
+
+This round refined the round-1 site; it was not a rebuild. Routes, the contact form logic, the data files, the legacy anchor redirects and the pricing were all kept. The changes:
+
+- the brief's exact palette (#F7F7F5 / #E9E9E7 / #C8C8C6 / #929292 / #242424 / #111111, accent #E87532)
+- a metallic 3D hero centerpiece
+- 3D service illustrations
+- restrained cybersecurity accents
+- a Services mega-dropdown
+- the homepage regrouped into six service groups
+- tech logos, an editorial portfolio treatment and a six-step process
+- tilt, magnetic and parallax interactions
+
+**References:** web.programming-hero.com and finite.global could not be reached from the build environment (DNS was blocked), so I worked from the brief's description of them. Nothing was copied.
+
+## R2.2 3D technology decision
+
+| Option | Verdict |
+| --- | --- |
+| Spline / React Three Fiber + drei | Rejected. Large runtime, and R3F/drei add a React reconciler layer we don't need for one scene |
+| CSS 3D only | Can't produce convincing chrome or metal reflections |
+| **Vanilla three.js, one lazy chunk + pre-rendered stills** | **Chosen** |
+
+- **Live hero** (`src/three/hero-runtime.ts`, 138 KB gzip, its own chunk).
+  - Loads only when every condition holds: WebGL2, a fine pointer, width ≥ 1024 px, no `prefers-reduced-motion`, `deviceMemory` ≥ 4, ≥ 4 CPU cores, no Save-Data.
+  - It is imported during idle time after first paint, renders only while on screen and while the tab is visible, and caps DPR at 1.75.
+  - Pointer and scroll give a damped rotation.
+- **Fallback / poster:** `public/3d/hero.webp` (62 KB) has the same framing as the live scene, so the cross-fade doesn't jump. Mobile, reduced-motion and low-power devices only ever get this image.
+- **Service visuals** (modules, browser, phone, globe, flow, shield) plus `core.webp` (the hero without its glass plate, for dark backgrounds) are rendered offline from the same scene kit by `scripts/render-3d/render.mjs`. That is a Playwright + SwiftShader authoring script and is not shipped. Together the eight WebP files are 264 KB, and all but the hero are lazy-loaded.
+- **New dependencies:** `three` (runtime, used only in the lazy chunk) and `@types/three` (dev).
+
+## R2.3 Changes
+
+- **Design tokens:**
+  - `ink` / `paper` / `silver` / `ember` scales remapped to the brief's palette
+  - a `display-hero` size
+  - an `out-expo` easing
+  - shadows retinted
+  - `cn()` taught the custom font sizes
+  - Contrast rules: white on #E87532 is only 2.99, so accent buttons use dark text (6.3). Orange text uses #A84A15 (5.4 on paper).
+- **Header:**
+  - Services mega-dropdown: six groups with 3D thumbnails and an "All services" link. It opens on hover with a small delay and on keyboard Enter/Space. Escape closes it and returns focus. It also closes on an outside click, on blur and on navigation.
+  - The mobile menu gets an expandable Services list.
+  - "Work" was renamed "Portfolio". The Contact CTA reads "Start a Project".
+- **Hero:**
+  - New headline and copy from the brief.
+  - Magnetic "Start a Project" and "Explore Our Solutions" CTAs.
+  - The 3D centerpiece, surrounded by floating terminal, encrypted-connection and domain-search panels.
+  - A six-group index strip underneath.
+- **Services overview:** a bento grid of six `ServiceGroupCard`s (tilt, lifting 3D image, the services in each group). Group → service mapping is in `src/data/services.ts`. All 13 service slugs and `/services#<slug>` anchors still work, and `/services#<group>` anchors were added.
+- **Why Atherin:** a charcoal section with a circuit-style `NetworkBackdrop`, five value rows, and a "Secure by design" console.
+  - The console lists only practices backed by existing plans and services: SSL/TLS, secure authentication, role-based access, backups, staging and security updates.
+  - It shows no stats or certifications.
+- **Tech stack:** 15 cells with monochrome logos (Simple Icons paths, vendored, CC0). Items without a logo get a monogram.
+- **Portfolio:** editorial alternating layout once real projects exist in `projects.ts`. Until then an honest panel offers "Request case studies" and shows no invented work.
+- **Process:** Discover → Plan → Design → Develop → Test & Secure → Launch & Support, with a connector line that draws in.
+- **CTA:** "Have an idea? Let's engineer it." on charcoal, with the 3D core rising out of the panel.
+- **Footer:** "Solutions" column lists the six groups.
+- **Inner pages:**
+  - `PageHero` gained a network backdrop and an optional 3D visual on desktop.
+  - The Services page is grouped into six sections, each with a sticky intro. Hosting plans and the Client Area appear under Cloud.
+- **Interactions:** `useMagnetic` and `useTilt` (fine pointers only, disabled under reduced motion), plus scan-line, status-dot and trace animations. All are disabled by the global reduced-motion rule.
+- **Removed:** `CapabilityMarquee`, `IntroSection`, `HeroVisual` and `ServiceCard`, which had been replaced.
+
+## R2.4 Test results (production build, `vite preview`)
+
+| Check | Result |
+| --- | --- |
+| `tsc --noEmit` | ✅ 0 errors |
+| `npm run build` | ✅ main chunk 294 KB (96 KB gz); `hero-runtime` 553 KB (138 KB gz), lazy |
+| `npm run lint` | ✅ 0 errors (7 pre-existing shadcn react-refresh warnings) |
+| 7 routes × 3 viewports (1440 / 820 / 375) | ✅ no console errors, no page errors, no failed requests, no 4xx/5xx, no broken images, no horizontal overflow; one `<h1>` and a meta description per page |
+| Functional (22 checks) | ✅ mobile menu + scroll lock + Escape; **Services dropdown keyboard open, Escape closes and returns focus, item navigation**; mobile Services expander; legacy `/#pricing`, `/#contact`, `/#faq`; deep links `/services#web-hosting`, `/services#mobile`; FAQ accordion; plan → contact prefill; required-field validation; mailto / WhatsApp handoff with honest status |
+| Contact endpoint mode (`VITE_CONTACT_ENDPOINT` set, mocked) | ✅ a 500 shows a real error, a 2xx shows success, payload posted as JSON |
+| axe-core (WCAG 2 A/AA), all routes | ✅ 0 violations |
+| Reduced motion | ✅ no WebGL chunk is requested, every reveal element is visible, no animations run |
+| WebGL loading | ✅ desktop loads `hero-runtime`; desktop with reduced motion and a 375 px touch device don't |
+| Layout shift (home) | ✅ CLS 0.009 on desktop, 0 on mobile (the poster reserves the space) |
+
+**Bug found and fixed during QA:**
+- On mouse devices, hovering opened the Services dropdown and a click then toggled it shut. A mouse click on a hover-capable device now keeps it open; keyboard and touch still toggle it.
+- Two decorative texts failed axe contrast. The cipher strip is now CSS-generated content, and the monogram fallbacks use #5C5C5C.
+
+**Note:** when Playwright takes a screenshot of the WebGL canvas, Chromium logs "GPU stall due to ReadPixels" warnings. That is caused by the screenshot, not the app, and doesn't happen in normal browsing.
+
+## R2.5 Remaining issues & owner actions
+
+1. **Logo:** `public/logo*.png` is still the original purple wordmark and is the one off-palette element. It needs a monochrome or orange version from the brand owner.
+2. **Portfolio and testimonials:** these stay empty until genuine projects and client quotes are added to `src/data/projects.ts` and `testimonials.ts`.
+3. **Social links:** none are set in `site.ts`, so none are shown.
+4. **Copy review:** the hero and section copy follow the brief. The owner should confirm every service and security statement matches what Atherin actually delivers.
+5. **Reference sites:** not reviewed (unreachable from here). A design pass against them is worth doing once they can be reached.
+6. **Not yet measured:** Lighthouse and real-device GPU performance (only SwiftShader was available here). The runtime pauses when off-screen and caps DPR, but test it on a low-end laptop.
+7. **OG image:** `public/og-image.png` was regenerated in round 1. It could be refreshed with the new 3D centerpiece.
+8. **Contact endpoint:** set `VITE_CONTACT_ENDPOINT` in the hosting environment to enable direct submission.

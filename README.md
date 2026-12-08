@@ -9,6 +9,8 @@ Marketing website for **Atherin**, a software development & digital technology c
 - Tailwind CSS 3 with Atherin design tokens (`tailwind.config.ts`, `src/index.css`)
 - shadcn/ui (Radix) primitives in `src/components/ui`
 - React Router 6 (code-split pages), Lucide icons — no animation library (CSS + `IntersectionObserver`)
+- [three.js](https://threejs.org) for the interactive hero centerpiece only — lazy-loaded on capable
+  desktops; everyone else sees a pre-rendered still from `public/3d/`
 
 ## Getting started
 
@@ -27,13 +29,24 @@ All business content lives in `src/data/` — no layout code needs to change:
 | File | Content |
 | --- | --- |
 | `site.ts` | Company info, contact details, Client Area URL, social links (empty links are hidden), nav |
-| `services.ts` | Service categories and the 13 services |
+| `services.ts` | The six service groups and the 13 services |
 | `plans.ts` | Hosting plans and prices |
 | `faqs.ts` | General and hosting FAQs |
 | `process.ts` | Delivery process and "why Atherin" points |
-| `tech.ts` | Technology stack badges |
+| `tech.ts` | Technology stack (logos: `tech-logos.ts`, Simple Icons, CC0) |
 | `projects.ts` | Portfolio — add genuine projects; sections appear automatically |
 | `testimonials.ts` | Client quotes — add genuine ones; the section appears automatically |
+
+## 3D visuals
+
+The scene kit lives in `src/three/scene.ts` (materials, hero, service objects). The live hero runtime is
+`src/three/hero-runtime.ts`. The stills in `public/3d/*.webp` are rendered from the same kit:
+
+```sh
+node scripts/render-3d/render.mjs   # writes PNGs to scripts/render-3d/out/
+```
+
+Convert the PNGs to WebP (e.g. `cwebp -q 82`) and copy them into `public/3d/` after you change the scene.
 
 ## Contact form
 

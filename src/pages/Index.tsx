@@ -2,10 +2,8 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import CTASection from "@/components/common/CTASection";
 import Testimonials from "@/components/common/Testimonials";
-import CapabilityMarquee from "@/components/home/CapabilityMarquee";
 import FAQSection from "@/components/home/FAQSection";
 import HeroSection from "@/components/home/HeroSection";
-import IntroSection from "@/components/home/IntroSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import ServicesOverview from "@/components/home/ServicesOverview";
 import TechStackSection from "@/components/home/TechStackSection";
@@ -38,12 +36,10 @@ const Index = () => {
   return (
     <>
       <HeroSection />
-      <CapabilityMarquee />
-      <IntroSection />
       <ServicesOverview />
       <WhySection />
-      <WorkSection />
       <TechStackSection />
+      <WorkSection />
       <ProcessSection />
       <Testimonials />
       <FAQSection />

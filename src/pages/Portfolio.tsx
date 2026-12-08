@@ -7,7 +7,7 @@ import PageHero from "@/components/common/PageHero";
 import ProjectCard from "@/components/common/ProjectCard";
 import Reveal from "@/components/common/Reveal";
 import { projects } from "@/data/projects";
-import { serviceCategories, services } from "@/data/services";
+import { serviceGroups } from "@/data/services";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,7 @@ const Portfolio = () => {
   return (
     <>
       <PageHero
+        visual="/3d/browser.webp"
         eyebrow="Portfolio"
         title={
           <>
@@ -63,7 +64,7 @@ const Portfolio = () => {
               <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2">
                 {visible.map((p, i) => (
                   <Reveal key={p.slug} delay={(i % 2) * 90}>
-                    <ProjectCard project={p} />
+                    <ProjectCard project={p} layout="grid" />
                   </Reveal>
                 ))}
               </div>
@@ -85,21 +86,18 @@ const Portfolio = () => {
               <Reveal className="lg:col-span-7" delay={90}>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-500">What we build</p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {serviceCategories
-                    .filter((c) => c.id !== "design-support")
-                    .flatMap((c) => services.filter((s) => s.category === c.id))
-                    .map((s) => (
-                      <li key={s.slug}>
-                        <Link
-                          to={`/services#${s.slug}`}
-                          className="group flex items-center gap-3 rounded-2xl border border-ink-900/[0.08] bg-paper-50 p-4 transition-colors hover:border-ink-900/30 hover:bg-white"
-                        >
-                          <s.icon className="h-4 w-4 text-ink-900" strokeWidth={1.6} aria-hidden="true" />
-                          <span className="text-[15px] font-medium text-ink-900">{s.title}</span>
-                          <ArrowRight className="ml-auto h-4 w-4 text-silver-500 transition-transform group-hover:translate-x-0.5 group-hover:text-ember-600" aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
+                  {serviceGroups.map((g) => (
+                    <li key={g.id}>
+                      <Link
+                        to={`/services#${g.id}`}
+                        className="group flex items-center gap-4 rounded-2xl border border-ink-900/[0.08] bg-paper-50 p-3 pr-4 transition-colors hover:border-ink-900/30 hover:bg-white"
+                      >
+                        <img src={g.image} alt="" width={64} height={64} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1" />
+                        <span className="text-[15px] font-medium text-ink-900">{g.title}</span>
+                        <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-silver-500 transition-transform group-hover:translate-x-0.5 group-hover:text-ember" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </Reveal>
             </div>

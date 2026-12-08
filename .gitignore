@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# 3D authoring renders (encode to public/3d/*.webp)
+scripts/render-3d/out
