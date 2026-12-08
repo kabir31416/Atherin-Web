@@ -32,7 +32,7 @@ export const whatsappLink = (text?: string) =>
 
 export const navLinks = [
   { label: "Services", to: "/services" },
-  { label: "Work", to: "/portfolio" },
+  { label: "Portfolio", to: "/portfolio" },
   { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },

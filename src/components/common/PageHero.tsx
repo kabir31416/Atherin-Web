@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import NetworkBackdrop from "./NetworkBackdrop";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
@@ -6,22 +7,18 @@ interface PageHeroProps {
   title: ReactNode;
   description: ReactNode;
   children?: ReactNode;
+  /** Optional pre-rendered 3D object from /public/3d */
+  visual?: string;
   className?: string;
 }
 
-/** Hero used at the top of inner pages: grid backdrop, orbit ring, h1. */
-const PageHero = ({ eyebrow, title, description, children, className }: PageHeroProps) => (
+/** Inner-page hero: technical grid, faint network map, h1, optional 3D object. */
+const PageHero = ({ eyebrow, title, description, children, visual, className }: PageHeroProps) => (
   <section className={cn("relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40", className)}>
     <div className="bg-grid mask-fade-y absolute inset-0 -z-10" aria-hidden="true" />
-    <div
-      className="absolute -right-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full border border-ink-900/[0.07] sm:-right-24"
-      aria-hidden="true"
-    >
-      <div className="absolute inset-12 rounded-full border border-dashed border-ink-900/[0.08]" />
-      <div className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember-500 shadow-ember" />
-    </div>
-    <div className="container-site">
-      <div className="max-w-4xl animate-fade-up">
+    <NetworkBackdrop className="absolute inset-x-0 top-16 -z-10 h-[360px] w-full opacity-50 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
+    <div className="container-site grid items-center gap-10 lg:grid-cols-12">
+      <div className={cn("animate-fade-up", visual ? "lg:col-span-8" : "max-w-4xl lg:col-span-12")}>
         <span className="eyebrow">
           <span className="eyebrow-dot" aria-hidden="true" />
           {eyebrow}
@@ -30,6 +27,15 @@ const PageHero = ({ eyebrow, title, description, children, className }: PageHero
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{description}</p>
         {children && <div className="mt-10">{children}</div>}
       </div>
+      {visual && (
+        <div className="relative hidden animate-fade-up [animation-delay:150ms] lg:col-span-4 lg:block" aria-hidden="true">
+          <div
+            className="absolute inset-[12%] rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(232,117,50,0.18), transparent 65%)" }}
+          />
+          <img src={visual} alt="" width={640} height={640} decoding="async" className="relative mx-auto w-full max-w-[340px] animate-float object-contain" />
+        </div>
+      )}
     </div>
   </section>
 );

@@ -24,6 +24,7 @@ const About = () => {
   return (
     <>
       <PageHero
+        visual="/3d/core.webp"
         eyebrow="About Atherin"
         title={
           <>
@@ -100,7 +101,7 @@ const About = () => {
       <section className="section" aria-labelledby="how-title">
         <div className="container-site">
           <SectionHeading eyebrow="How we work" title={<span id="how-title">A clear process, start to finish.</span>} />
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-ink-900/[0.08] bg-ink-900/[0.08] sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-ink-900/[0.08] bg-ink-900/[0.08] sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((s, i) => (
               <Reveal as="li" key={s.index} delay={i * 60} className="bg-paper-50 p-7">
                 <span className="font-mono text-xs text-silver-500">{s.index}</span>

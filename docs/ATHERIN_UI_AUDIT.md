@@ -1,12 +1,99 @@
 # Atherin — UI / Technical Audit
 
+This document holds two audits. **Audit 2** (below) was written before the 3D polish & refinement round. **Audit 1** (further down) documents the original Lovable template and drove the first redesign (PR #1, merged).
+
+---
+
+## Audit 2 — 3D polish & refinement round
+
+_Date: 2026-12-08 · Base: `main` @ `2f82b94` (PR #1 merged)_
+
+### 2.1 Architecture as found
+
+| Area | State |
+| --- | --- |
+| Stack | React 18.3 + TypeScript 5.8, Vite 5.4 (SWC), Tailwind 3.4, shadcn/ui (Radix), React Router 6, Lucide |
+| Routes | `/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact`, `*` (404). Inner pages lazy-loaded. Legacy anchors `/#pricing`, `/#contact` redirect; `/#services`, `/#faq`, `/#why-atherin` scroll |
+| Layout | `SiteLayout` (skip link, Suspense, scroll/hash manager) → `Header`, `<main>`, `Footer` |
+| Content | All business data in `src/data/*` (site, services, plans, faqs, process, tech, projects, testimonials) |
+| Backend / APIs | None in repo. Contact form posts JSON to `VITE_CONTACT_ENDPOINT` when set, otherwise email/WhatsApp hand-off (honest status). Client Area at `client.atherin.cc` |
+| Animation | CSS keyframes + `IntersectionObserver` reveal (`useReveal`), pointer parallax in `HeroVisual`; global `prefers-reduced-motion` handling |
+| 3D | **None real.** Hero "sphere" is CSS gradients + SVG lines; no WebGL |
+| Assets | Logo light/dark PNG (~25 KB each), `og-image.png`, favicon (purple, original brand) |
+| Bundle | Main JS 272 KB (86 KB gzip), CSS 90 KB (15.6 KB gzip), pages 1–10 KB each |
+| Quality baseline | tsc ✅, lint 0 errors, build ✅, axe 0 violations, no overflow/console errors on 7 routes × 3 viewports |
+
+### 2.2 Gaps against the new brief
+
+**Visual identity**
+1. Palette is paper/ink with a bright ember `#F0561D` — needs to become a **monochrome off-white → graphite scale with a burnt-orange `#E87532` accent** used sparingly.
+2. Accent is overused: hero headline words, CTA fills, eyebrow dots, ticks, FAQ states. The new direction wants orange only on buttons, key highlights and interactive states.
+3. No **real 3D**: the brief makes a metallic/chrome 3D centerpiece a high priority. Current hero reads as flat illustration.
+4. Service cards are icon tiles — the brief asks for **3D-style illustrations per service group** (browser, phone, cloud/server, shield, modules, globe).
+5. Typography is good (Inter Tight / Inter / JetBrains Mono) but hero headline uses an orange word; needs a quieter, more editorial treatment (Finite-style restraint) with a bolder scale (Programming-Hero-style confidence).
+6. No **cybersecurity accent language** (network nodes, scan lines, status indicators, encrypted patterns).
+
+**Information architecture**
+7. Navigation has no **Services dropdown**.
+8. Home services overview shows 6 individual services; the brief asks for **6 numbered groups**: Software Development, Web & Digital Experiences, Mobile Applications, Cloud/Domain/Hosting, Business Automation, Custom Enterprise Solutions.
+9. Process has 5 steps; brief asks for **6** (Discover, Plan, Design, Develop, Test & Secure, Launch & Support).
+10. "Why Atherin" has 4 points; brief proposes 5 themes incl. security-conscious development.
+11. Tech stack uses text badges; brief asks for **restrained (monochrome) technology logos**.
+12. Hero copy & CTAs need updating ("Engineering digital experiences…", "Start a Project", "Explore Our Solutions"); closing CTA "Have an idea? Let's engineer it."
+
+**Interaction**
+13. No magnetic buttons; card hover is a simple lift; no animated technical patterns.
+
+**Technical**
+14. `/services` page categories (4) must map onto the new 6 groups; deep links `/services#<service-slug>` must keep working (used by footer, portfolio and cards).
+15. Contact form `?service=` prefill uses service titles — must keep working after the re-grouping.
+16. Brand mark (purple) still clashes with the palette — **unchanged** (owner's asset; noted again).
+
+### 2.3 Not changed (verified working, preserve)
+
+Routes and legacy anchors; contact form (endpoint + hand-off modes, validation, honeypot, prefill); Client Area links; hosting plan data (verbatim); per-route SEO (`usePageMeta`), JSON-LD, sitemap; skip link; mobile menu a11y (aria-expanded, Escape, scroll lock); reduced-motion support; honest empty states for portfolio/testimonials.
+
+### 2.4 3D technology decision
+
+| Option | Cost | Verdict |
+| --- | --- | --- |
+| Spline runtime | ~500 KB+, external scene hosting | ✗ heavy, external dependency |
+| React Three Fiber + Drei | three + ~150 KB extra, React reconciler | ✗ overkill for one scene |
+| **Vanilla Three.js, lazy-loaded** | ~130–150 KB gzip, loaded only on capable desktops after first paint | ✓ hero centerpiece |
+| **Pre-rendered Three.js stills (WebP)** | ~10–40 KB per image, zero runtime JS | ✓ service illustrations + hero poster/fallback |
+| CSS 3D transforms | 0 KB | ✓ floating UI panels, tilt interactions |
+
+Plan:
+- **Hero**: real-time Three.js scene (chrome geodesic core, wireframe shell, orbital chrome rings, data nodes, burnt-orange rim light, pointer-reactive). Loaded via dynamic `import()` only when: WebGL available, fine pointer, viewport ≥ 1024 px, no reduced-motion, `deviceMemory` ≥ 4 (when exposed). Render loop pauses off-screen / in hidden tabs; DPR capped at 1.75.
+- **Fallback / poster**: the same scene pre-rendered to WebP at build-authoring time and shown immediately (no layout shift) — and permanently on mobile, tablets, low-power devices and reduced motion.
+- **Service illustrations**: six small chrome/glass objects rendered offline with the same lighting rig → consistent material language, no runtime cost.
+- No Framer Motion: existing CSS + IntersectionObserver approach is sufficient; add a tiny `useMagnetic` hook.
+
+### 2.5 Redesign plan
+
+1. Tokens: `#F7F7F5 / #E9E9E7 / #C8C8C6 / #929292 / #242424 / #111111` + accent `#E87532` (fill, with charcoal text — 6.3:1) and `#A84A15` (accent text on light — 5.4:1). Muted body text `#5C5C5C` (6.2:1).
+2. Header: Services dropdown (6 groups, keyboard accessible), Portfolio, Pricing, About, Contact CTA; mobile menu with expandable services.
+3. Hero: new copy, large typographic composition, WebGL centerpiece + poster fallback, floating terminal/security panels, scan-line and network-node accents.
+4. Services overview: 6 numbered groups with 3D renders, hover tilt, "Explore" links to `/services#<group>`.
+5. Services page: reorganised into the 6 groups (+ ongoing support); all existing service anchors preserved.
+6. Why Atherin: 5 themes, with a security panel (only real capabilities: SSL, backups, staging from the hosting plans).
+7. Tech stack: monochrome SVG logos (paths vendored from Simple Icons, CC0 — no runtime dependency).
+8. Portfolio: editorial large-preview layout (still data-driven, honest empty state).
+9. Process: 6 steps with an animated connecting line.
+10. CTA: "Have an idea? Let's engineer it." Footer: refined.
+11. QA: build, lint, tsc, routes × viewports, console, overflow, axe, functional tests, WebGL on/off paths, performance (bundle + paint timing).
+
+---
+
+## Audit 1 — Original Lovable template (historical)
+
 _Audit date: 2026-12-08 · Branch: `claude/youthful-einstein-cp4ti7` · Baseline commit: `b50dbbc first commit`_
 
 This audit was carried out **before** any redesign work. It records the state of the repository as found, and the decisions that drive the implementation.
 
 ---
 
-## 1. Architecture overview
+### 1. Architecture overview
 
 | Area | Finding |
 | --- | --- |
@@ -43,7 +130,7 @@ public/             favicon.png, placeholder.svg (unused), robots.txt
 
 ---
 
-## 2. Current UI problems
+### 2. Current UI problems
 
 1. **Brand positioning is wrong for the business.** Headline "Future-ready infrastructure for modern businesses" and copy "Domains, Hosting, VPS…" position Atherin as a hosting company. App development, custom software, WordPress, e-commerce, automation and UI/UX are absent.
 2. **Palette does not match the requested identity.** Whole site is a dark neon purple/magenta theme; the brief asks for light-first black/white/silver with a deep-orange accent.
@@ -53,7 +140,7 @@ public/             favicon.png, placeholder.svg (unused), robots.txt
 6. **Typography**: `Space Grotesk` + `Plus Jakarta Sans` loaded from Google Fonts; Tailwind config references `Inter`, which is never loaded. No consistent type scale.
 7. **Repeated inline styles** (`style={{ background: 'rgba(168,85,247,0.1)' … }}`) copy-pasted across sections instead of tokens.
 
-## 3. UX problems
+### 3. UX problems
 
 1. Single long page — no dedicated pages for services, work, about or contact; nothing to link to or rank.
 2. Service cards have **"Learn more" buttons that do nothing**.
@@ -62,7 +149,7 @@ public/             favicon.png, placeholder.svg (unused), robots.txt
 5. Mobile menu has no focus management / Escape handling, no body scroll lock.
 6. Hero CTA "View Plans" leads to hosting plans — the wrong primary action for a development agency.
 
-## 4. Technical problems & bugs
+### 4. Technical problems & bugs
 
 | # | Severity | Problem |
 | --- | --- | --- |
@@ -83,7 +170,7 @@ public/             favicon.png, placeholder.svg (unused), robots.txt
 | T15 | Low | Hard-coded colours everywhere (`rgba(168,85,247,…)`), several `.hero`/`.side-grid` global classes leaking from `index.css`. |
 | T16 | Info | `next-themes` installed but no theme switching; `sonner` and shadcn `toast` both mounted. |
 
-## 5. Accessibility findings
+### 5. Accessibility findings
 
 - No skip link; no `<h1>`; decorative images (`FloatingTechIcons`) given alt text, meaningful ones inconsistent.
 - Form labels exist (good) but the Select has no programmatic label association.
@@ -91,14 +178,14 @@ public/             favicon.png, placeholder.svg (unused), robots.txt
 - Social icons have `aria-label` (good) but point nowhere.
 - Mobile menu toggle lacks `aria-expanded` / `aria-controls`.
 
-## 6. Performance findings
+### 6. Performance findings
 
 - Production JS: **392 KB (124 KB gzip)** in a single chunk; CSS 71 KB.
 - 117 KB logo PNG for a 140 px-wide display.
 - Google Fonts loaded via CSS `@import` (render-blocking, no `preconnect`).
 - Large blurred, fixed radial gradients on `body` + `backdrop-filter` on many cards = expensive paint on low-end mobiles.
 
-## 7. Dependency audit
+### 7. Dependency audit
 
 Used by the site: `react`, `react-dom`, `react-router-dom`, `lucide-react`, `@radix-ui/react-accordion`, `@radix-ui/react-select`, `@radix-ui/react-toast`, `@radix-ui/react-tooltip`, `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate`, `sonner`, `@tanstack/react-query`.
 
@@ -108,7 +195,7 @@ Installed but only referenced from unused shadcn components: `cmdk`, `date-fns`,
 
 ---
 
-## 8. Keep / Improve / Refactor / Remove / Replace
+### 8. Keep / Improve / Refactor / Remove / Replace
 
 | Item | Decision |
 | --- | --- |
@@ -132,14 +219,14 @@ Installed but only referenced from unused shadcn components: `cmdk`, `date-fns`,
 | Tech logos PNG (`js`, `python`, `nodejs`, `wordpress`, `linux`, `html`) | **Replace** with an accessible text-based technology stack (no third-party logo files to maintain) |
 | `wlogo.png` | **Improve** — generate optimised light & dark variants |
 
-## 9. Contact form decision
+### 9. Contact form decision
 
 There is no backend in the repository, and building one is out of scope ("do not rebuild backend systems"). The form will therefore:
 
 1. **If `VITE_CONTACT_ENDPOINT` is configured** (e.g. Formspree, Web3Forms, Basin or an Atherin API) → `POST` JSON to it and show success **only on a 2xx response**, a real error otherwise.
 2. **Otherwise** → hand the composed message off to the user's own email client (`mailto:support@atherin.cc`) or WhatsApp (`wa.me`) with the message prefilled, and say so honestly ("Your email app will open…"). No fake "Message sent" toast.
 
-## 10. Missing business information (not fabricated)
+### 10. Missing business information (not fabricated)
 
 - **Portfolio / projects** — none exist in the repo. The portfolio is built as a data-driven component (`src/data/projects.ts`); until genuine projects are added, the page presents Atherin's capabilities and invites visitors to request case studies.
 - **Testimonials** — none verified.
@@ -148,7 +235,7 @@ There is no backend in the repository, and building one is out of scope ("do not
 
 ---
 
-## 11. Recommended design architecture
+### 11. Recommended design architecture
 
 ### Visual language
 - **Light-first** canvas (`#F5F5F2` paper, white surfaces), **charcoal** ink (`#0B0B0D`), **silver** neutrals, **deep orange** accent (`#F0561D`, text-safe `#C2410C`).
@@ -190,7 +277,7 @@ src/hooks/  useReveal, useReducedMotion, usePageMeta
 
 All copy and business data move into `src/data/*` so content can be edited without touching layout code.
 
-## 12. Implementation roadmap
+### 12. Implementation roadmap
 
 1. Design tokens, fonts, Tailwind theme, base styles, reduced-motion handling.
 2. Brand assets: optimised light/dark logo, favicon, OG image.

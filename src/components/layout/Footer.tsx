@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 import Logo from "@/components/brand/Logo";
 import SocialIcon from "@/components/common/SocialIcon";
 import { navLinks, site, whatsappLink } from "@/data/site";
-import { serviceCategories, services } from "@/data/services";
+import { serviceGroups } from "@/data/services";
 
 const Footer = () => {
   const socials = site.socials.filter((s) => s.href);
@@ -43,24 +43,15 @@ const Footer = () => {
 
           <nav className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8" aria-label="Footer">
             <div>
-              <h3 className="eyebrow text-silver-400">Services</h3>
+              <h3 className="eyebrow text-silver-400">Solutions</h3>
               <ul className="mt-5 space-y-3">
-                {serviceCategories.map((c) => (
-                  <li key={c.id}>
-                    <Link to={`/services#${c.id}`} className="link-underline text-[15px] text-silver-200 hover:text-white">
-                      {c.title}
+                {serviceGroups.map((g) => (
+                  <li key={g.id}>
+                    <Link to={`/services#${g.id}`} className="link-underline text-[15px] text-silver-200 hover:text-white">
+                      {g.title}
                     </Link>
                   </li>
                 ))}
-                {services
-                  .filter((s) => ["domain-registration", "web-hosting"].includes(s.slug))
-                  .map((s) => (
-                    <li key={s.slug}>
-                      <Link to={`/services#${s.slug}`} className="link-underline text-[15px] text-silver-200 hover:text-white">
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
               </ul>
             </div>
             <div>

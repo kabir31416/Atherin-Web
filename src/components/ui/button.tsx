@@ -10,16 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         /* Charcoal primary */
-        default: "bg-ink-900 text-white shadow-[0_8px_24px_-12px_rgba(11,11,13,0.6)] hover:bg-ink-700 hover:-translate-y-0.5",
+        default: "bg-ink-900 text-white shadow-[0_10px_24px_-12px_rgba(17,17,17,0.6)] hover:bg-ink-700",
         /* Deep-orange conversion button */
-        accent: "bg-ember-700 text-white shadow-ember hover:bg-ember-800 hover:-translate-y-0.5",
+        accent: "bg-ember-500 text-ink-900 shadow-ember hover:bg-ember-400",
         outline: "border border-ink-900/15 bg-white/60 text-ink-900 hover:border-ink-900/40 hover:bg-white",
         secondary: "bg-paper-200 text-ink-900 hover:bg-silver-100",
         ghost: "text-ink-900 hover:bg-black/[0.05]",
         link: "rounded-none !px-0 text-ink-900 underline-offset-4 hover:underline",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         /* For dark sections */
-        inverse: "bg-white text-ink-900 hover:bg-paper-100 hover:-translate-y-0.5",
+        inverse: "bg-white text-ink-900 hover:bg-paper-200",
         outlineInverse: "border border-white/20 text-white hover:border-white/50 hover:bg-white/[0.06]",
       },
       size: {
