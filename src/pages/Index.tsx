@@ -1,34 +1,54 @@
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import HeroSection from '@/components/sections/HeroSection';
-import ServicesSection from '@/components/sections/ServicesSection';
-import PricingSection from '@/components/sections/PricingSection';
-import WhyAtherinSection from '@/components/sections/WhyAtherinSection';
-import ReviewsSection from '@/components/sections/ReviewsSection';
-import FAQSection from '@/components/sections/FAQSection';
-import ContactSection from '@/components/sections/ContactSection';
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import CTASection from "@/components/common/CTASection";
+import Testimonials from "@/components/common/Testimonials";
+import CapabilityMarquee from "@/components/home/CapabilityMarquee";
+import FAQSection from "@/components/home/FAQSection";
+import HeroSection from "@/components/home/HeroSection";
+import IntroSection from "@/components/home/IntroSection";
+import ProcessSection from "@/components/home/ProcessSection";
+import ServicesOverview from "@/components/home/ServicesOverview";
+import TechStackSection from "@/components/home/TechStackSection";
+import WhySection from "@/components/home/WhySection";
+import WorkSection from "@/components/home/WorkSection";
+import { usePageMeta } from "@/hooks/use-page-meta";
+
+/** Anchors from the previous one-page site that now live on their own routes. */
+const legacyAnchors: Record<string, string> = {
+  "#pricing": "/pricing",
+  "#contact": "/contact",
+  "#reviews": "/",
+};
 
 const Index = () => {
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+
+  usePageMeta({
+    title: "Atherin — Software Development & Digital Technology Company",
+    description:
+      "Atherin builds websites, web applications, Android & iOS apps, custom software, e-commerce and automation — plus domains and hosting to run them.",
+    path: "/",
+  });
+
+  useEffect(() => {
+    if (legacyAnchors[hash]) navigate(legacyAnchors[hash], { replace: true });
+  }, [hash, navigate]);
+
   return (
-    <div className="min-h-screen bg-transparent">
-      <Header />
-      <main>
-        <HeroSection />
-        <div className="section-divider" />
-        <ServicesSection />
-        <div className="section-divider" />
-        <PricingSection />
-        <div className="section-divider" />
-        <WhyAtherinSection />
-        <div className="section-divider" />
-        <ReviewsSection />
-        <div className="section-divider" />
-        <FAQSection />
-        <div className="section-divider" />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <HeroSection />
+      <CapabilityMarquee />
+      <IntroSection />
+      <ServicesOverview />
+      <WhySection />
+      <WorkSection />
+      <TechStackSection />
+      <ProcessSection />
+      <Testimonials />
+      <FAQSection />
+      <CTASection />
+    </>
   );
 };
 

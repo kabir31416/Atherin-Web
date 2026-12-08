@@ -1,0 +1,129 @@
+import { ArrowRight, Check } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import CTASection from "@/components/common/CTASection";
+import PageHero from "@/components/common/PageHero";
+import Reveal from "@/components/common/Reveal";
+import { serviceCategories, services } from "@/data/services";
+import { usePageMeta } from "@/hooks/use-page-meta";
+
+const Services = () => {
+  usePageMeta({
+    title: "Services",
+    description:
+      "Website, web application, Android & iOS app and custom software development, WordPress, domains, hosting, server management, e-commerce, automation, ERP, UI/UX and support.",
+    path: "/services",
+  });
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title={
+          <>
+            Everything you need to build, launch and grow<span className="text-ember-500">.</span>
+          </>
+        }
+        description="Development, infrastructure and business solutions — delivered by one team that understands how every piece fits together."
+      >
+        <nav aria-label="Service categories" className="flex flex-wrap gap-2">
+          {serviceCategories.map((c) => (
+            <a
+              key={c.id}
+              href={`#${c.id}`}
+              className="inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-ink-900"
+            >
+              <span className="font-mono text-[11px] text-silver-500">{c.index}</span>
+              {c.title}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
+
+      {serviceCategories.map((category, ci) => {
+        const items = services.filter((s) => s.category === category.id);
+        return (
+          <section
+            key={category.id}
+            id={category.id}
+            className={ci % 2 === 0 ? "section border-t border-ink-900/[0.08] bg-white" : "section border-t border-ink-900/[0.08]"}
+            aria-labelledby={`${category.id}-title`}
+          >
+            <div className="container-site grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
+              <Reveal className="lg:col-span-4">
+                <div className="lg:sticky lg:top-32">
+                  <span className="eyebrow">
+                    <span className="eyebrow-dot" aria-hidden="true" />
+                    <span className="text-ink-900">{category.index}</span> / Category
+                  </span>
+                  <h2 id={`${category.id}-title`} className="mt-5 text-display-lg text-ink-900">
+                    {category.title}
+                  </h2>
+                  <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">{category.intro}</p>
+                </div>
+              </Reveal>
+
+              <div className="flex flex-col gap-5 lg:col-span-8">
+                {items.map((service, i) => {
+                  const Icon = service.icon;
+                  return (
+                    <Reveal key={service.slug} delay={i * 60}>
+                      <article
+                        id={service.slug}
+                        className="surface group grid gap-8 p-7 transition-shadow duration-500 hover:shadow-lift sm:p-10 md:grid-cols-[1fr_220px]"
+                      >
+                        <div>
+                          <div className="flex items-center gap-4">
+                            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-white">
+                              <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                            </span>
+                            <h3 className="text-2xl text-ink-900">{service.title}</h3>
+                          </div>
+                          <p className="mt-6 text-base leading-relaxed text-muted-foreground">{service.description}</p>
+                          <Button asChild variant="link" className="mt-6 h-auto whitespace-normal px-0 text-left">
+                            <Link to={`/contact?service=${encodeURIComponent(service.title)}`}>
+                              Discuss {service.title.toLowerCase()}
+                              <ArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                            </Link>
+                          </Button>
+                        </div>
+                        <ul className="space-y-3 border-t border-ink-900/[0.08] pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+                          <li className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-500">Includes</li>
+                          {service.deliverables.map((d) => (
+                            <li key={d} className="flex items-start gap-2.5 text-[15px] text-ink-700">
+                              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ember-600" aria-hidden="true" />
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+                {category.id === "infrastructure" && (
+                  <Reveal>
+                    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-ink-900/15 p-7 sm:flex-row sm:items-center">
+                      <p className="text-[15px] text-ink-700">Looking for hosting prices or to manage an existing service?</p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button asChild size="sm">
+                          <Link to="/pricing">Hosting plans</Link>
+                        </Button>
+                        <Button asChild size="sm" variant="outline">
+                          <a href="https://client.atherin.cc/">Client Area</a>
+                        </Button>
+                      </div>
+                    </div>
+                  </Reveal>
+                )}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <CTASection title="Not sure which service you need?" description="Describe your goal and we'll recommend the right approach, stack and next steps." />
+    </>
+  );
+};
+
+export default Services;

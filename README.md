@@ -1,73 +1,50 @@
-# Welcome to your Lovable project
+# Atherin — website
 
-## Project info
+Marketing website for **Atherin**, a software development & digital technology company
+(websites, web & mobile apps, custom software, e-commerce, automation, domains and hosting).
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Stack
 
-## How can I edit this code?
+- React 18 + TypeScript, Vite 5
+- Tailwind CSS 3 with Atherin design tokens (`tailwind.config.ts`, `src/index.css`)
+- shadcn/ui (Radix) primitives in `src/components/ui`
+- React Router 6 (code-split pages), Lucide icons — no animation library (CSS + `IntersectionObserver`)
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Getting started
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev       # http://localhost:8080
+npm run build     # production build in dist/
+npm run preview   # serve the build
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
+## Editing content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+All business content lives in `src/data/` — no layout code needs to change:
 
-**Use GitHub Codespaces**
+| File | Content |
+| --- | --- |
+| `site.ts` | Company info, contact details, Client Area URL, social links (empty links are hidden), nav |
+| `services.ts` | Service categories and the 13 services |
+| `plans.ts` | Hosting plans and prices |
+| `faqs.ts` | General and hosting FAQs |
+| `process.ts` | Delivery process and "why Atherin" points |
+| `tech.ts` | Technology stack badges |
+| `projects.ts` | Portfolio — add genuine projects; sections appear automatically |
+| `testimonials.ts` | Client quotes — add genuine ones; the section appears automatically |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Contact form
 
-## What technologies are used for this project?
+Set `VITE_CONTACT_ENDPOINT` (see `.env.example`) to post inquiries to a form service or API.
+Without it, the form hands the message to the visitor's email app or WhatsApp — it never shows a
+fake "sent" message.
 
-This project is built with:
+## Routes
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact` and a branded 404.
+The host must serve `index.html` for unknown paths (SPA fallback).
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Docs: [`docs/ATHERIN_UI_AUDIT.md`](docs/ATHERIN_UI_AUDIT.md) ·
+[`docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md`](docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md)
