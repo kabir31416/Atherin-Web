@@ -23,10 +23,11 @@ const Pricing = () => {
     <>
       <PageHero
         visual="/3d/globe.webp"
+        hue="61,139,255"
         eyebrow="Hosting plans"
         title={
           <>
-            Simple, transparent hosting<span className="text-ember-500">.</span>
+            Simple, <em className="text-gradient-warm pr-1 font-serif font-normal italic">transparent</em> hosting.
           </>
         }
         description="Fast NVMe hosting on LiteSpeed with free SSL and unlimited bandwidth. Choose the plan that fits your project."
@@ -38,7 +39,7 @@ const Pricing = () => {
         </Button>
       </PageHero>
 
-      <section id="pricing" className="section border-t border-ink-900/[0.08] bg-white !pt-16" aria-labelledby="plans-title">
+      <section id="pricing" className="section border-t border-white/[0.08] bg-night-700 !pt-16" aria-labelledby="plans-title">
         <div className="container-site">
           <h2 id="plans-title" className="sr-only">
             Hosting plans
@@ -52,7 +53,7 @@ const Pricing = () => {
           </div>
           <p className="mt-8 text-center text-sm text-muted-foreground">
             Need a domain, a custom server set-up or a bigger plan?{" "}
-            <Link to="/contact?service=Web%20Hosting" className="font-medium text-ink-900 underline underline-offset-4">
+            <Link to="/contact?service=Web%20Hosting" className="font-medium text-mist-100 underline underline-offset-4">
               Talk to us
             </Link>
             .

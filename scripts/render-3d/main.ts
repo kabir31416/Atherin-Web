@@ -19,8 +19,8 @@ stage.camera.updateProjectionMatrix();
 
 const m = materials();
 if (kind === "hero" || kind === "core") {
-  // "core" = hero without the glass plate, for dark backgrounds
-  const rig = buildHero(m, { plate: kind === "hero" });
+  // "core" = hero without shards & particles (CTA still)
+  const rig = buildHero(m, { minimal: kind === "core" });
   stage.scene.add(rig.root);
   frameObject(stage.camera, 5.9);
 } else {

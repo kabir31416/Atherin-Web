@@ -26,10 +26,11 @@ const Portfolio = () => {
     <>
       <PageHero
         visual="/3d/browser.webp"
+        hue="143,107,255"
         eyebrow="Portfolio"
         title={
           <>
-            Work that moves businesses forward<span className="text-ember-500">.</span>
+            Work that moves businesses <em className="text-gradient-warm pr-1 font-serif font-normal italic">forward.</em>
           </>
         }
         description={
@@ -39,7 +40,7 @@ const Portfolio = () => {
         }
       />
 
-      <section className="section border-t border-ink-900/[0.08] bg-white !pt-16" aria-label="Projects">
+      <section className="section border-t border-white/[0.08] bg-night-800 !pt-16" aria-label="Projects">
         <div className="container-site">
           {projects.length > 0 ? (
             <>
@@ -53,7 +54,7 @@ const Portfolio = () => {
                       aria-pressed={active === c}
                       className={cn(
                         "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                        active === c ? "border-ink-900 bg-ink-900 text-white" : "border-ink-900/10 text-ink-700 hover:border-ink-900",
+                        active === c ? "border-mist-100 bg-mist-100 text-night-900" : "border-white/10 text-mist-200 hover:border-white/40",
                       )}
                     >
                       {c}
@@ -72,7 +73,7 @@ const Portfolio = () => {
           ) : (
             <div className="grid gap-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-5">
-                <h2 className="text-display-lg text-ink-900">Case studies, shared on request.</h2>
+                <h2 className="text-display-lg text-mist-100">Case studies, shared on request.</h2>
                 <p className="mt-5 text-base leading-relaxed text-muted-foreground">
                   Tell us about your idea and we'll share examples of our work that are relevant to your industry, scope and
                   budget.
@@ -84,17 +85,17 @@ const Portfolio = () => {
                 </Button>
               </Reveal>
               <Reveal className="lg:col-span-7" delay={90}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-500">What we build</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist-400">What we build</p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {serviceGroups.map((g) => (
                     <li key={g.id}>
                       <Link
                         to={`/services#${g.id}`}
-                        className="group flex items-center gap-4 rounded-2xl border border-ink-900/[0.08] bg-paper-50 p-3 pr-4 transition-colors hover:border-ink-900/30 hover:bg-white"
+                        className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-night-800 p-3 pr-4 transition-colors hover:border-white/30 hover:bg-night-700"
                       >
-                        <img src={g.image} alt="" width={64} height={64} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1" />
-                        <span className="text-[15px] font-medium text-ink-900">{g.title}</span>
-                        <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-silver-500 transition-transform group-hover:translate-x-0.5 group-hover:text-ember" aria-hidden="true" />
+                        <img src={g.image} alt="" width={64} height={64} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl bg-night-700 object-contain p-1" />
+                        <span className="text-[15px] font-medium text-mist-100">{g.title}</span>
+                        <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-mist-400 transition-transform group-hover:translate-x-0.5 group-hover:text-flare-400" aria-hidden="true" />
                       </Link>
                     </li>
                   ))}

@@ -1,48 +1,74 @@
+import { useCallback, useRef } from "react";
 import Reveal from "@/components/common/Reveal";
 import SectionHeading from "@/components/common/SectionHeading";
 import { processSteps } from "@/data/process";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
-/** Six-step process with a connecting line that draws in on reveal. */
-const ProcessSection = () => (
-  <section className="section relative overflow-hidden bg-white" aria-labelledby="process-title">
-    <div className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" aria-hidden="true" />
-    <div className="container-site relative">
-      <SectionHeading
-        index="05"
-        eyebrow="How we work"
-        title={<span id="process-title">A clear path from idea to launch — and beyond.</span>}
-        description="Six steps, the same every time, so you always know where your project stands."
+/**
+ * Sticky heading + vertical timeline. A gradient line fills as the list
+ * scrolls through the viewport; each step lights up when the line reaches it.
+ */
+const ProcessSection = () => {
+  const listRef = useRef<HTMLOListElement>(null);
+
+  const onProgress = useCallback((p: number) => {
+    const list = listRef.current;
+    if (!list) return;
+    const reach = p * list.offsetHeight;
+    list.querySelectorAll<HTMLLIElement>(":scope > li").forEach((li) => {
+      li.classList.toggle("is-active", reach >= li.offsetTop + 8);
+    });
+  }, []);
+  useScrollProgress(listRef, { start: 0.7, end: 0.7, onProgress });
+
+  return (
+    <section className="section relative overflow-hidden" aria-labelledby="process-title">
+      <div className="bg-grid absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" aria-hidden="true" />
+      <div
+        className="orb -z-10 left-[-20%] top-[20%] h-[50vmax] w-[50vmax]"
+        style={{ ["--orb" as string]: "rgba(255,116,61,0.12)", ["--orb-dur" as string]: "24s" }}
+        aria-hidden="true"
       />
+      <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading
+              index="05"
+              eyebrow="How we work"
+              size="xl"
+              title={
+                <span id="process-title">
+                  From idea to launch <em className="text-gradient pr-1 font-serif font-normal italic">— and beyond.</em>
+                </span>
+              }
+              description="Six steps, the same every time, so you always know where your project stands."
+            />
+          </div>
+        </div>
 
-      <Reveal as="div" className="relative mt-16 lg:mt-24">
-        {/* Desktop connector */}
-        <svg className="trace absolute left-0 right-0 top-[22px] hidden h-2 w-full lg:block" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="40" y1="4" x2="960" y2="4" stroke="#C8C8C6" strokeWidth="1.5" style={{ ["--len" as string]: 920 }} />
-          <line x1="40" y1="4" x2="960" y2="4" stroke="#E87532" strokeWidth="1.5" strokeDasharray="2 10" opacity="0.8" />
-        </svg>
-
-        <ol className="grid gap-0 lg:grid-cols-6">
+        <ol ref={listRef} className="relative lg:col-span-7">
+          {/* Track + scroll-filled gradient line */}
+          <span className="absolute bottom-6 left-[27px] top-6 w-px bg-white/[0.08]" aria-hidden="true" />
+          <span
+            className="absolute bottom-6 left-[27px] top-6 w-px origin-top bg-[linear-gradient(180deg,#FF743D,#FF4F9A,#8F6BFF)] shadow-[0_0_12px_rgba(255,116,61,0.6)]"
+            style={{ transform: "scaleY(var(--p, 0))" }}
+            aria-hidden="true"
+          />
           {processSteps.map((step, i) => (
-            <li key={step.index} className="relative flex gap-5 pb-10 last:pb-0 lg:flex-col lg:gap-0 lg:px-3 lg:pb-0 lg:first:pl-0">
-              {/* Mobile connector */}
-              {i < processSteps.length - 1 && <span className="absolute bottom-0 left-[21px] top-12 w-px bg-silver-300 lg:hidden" aria-hidden="true" />}
-              <span
-                className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-900/15 bg-white font-mono text-xs text-ink-900 shadow-soft transition-colors duration-700"
-                style={{ transitionDelay: `${300 + i * 220}ms` }}
-              >
+            <li key={step.index} className="process-step group relative grid grid-cols-[56px_1fr] gap-6 pb-14 last:pb-0 sm:gap-8">
+              <span className="process-node relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-night-800 font-mono text-xs text-mist-400 transition-all duration-700">
                 {step.index}
-                {i === processSteps.length - 1 && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-ember-500 ring-2 ring-white" aria-hidden="true" />}
               </span>
-              <div className="lg:mt-8">
-                <h3 className="text-xl text-ink-900">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground lg:text-sm">{step.body}</p>
-              </div>
+              <Reveal delay={i * 40} className="pt-2">
+                <h3 className="process-title text-2xl text-mist-500 transition-colors duration-700 sm:text-[32px]">{step.title}</h3>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-mist-300">{step.body}</p>
+              </Reveal>
             </li>
           ))}
         </ol>
-      </Reveal>
-    </div>
-  </section>
-);
+      </div>
+    </section>
+  );
+};
 
 export default ProcessSection;

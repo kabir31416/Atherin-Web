@@ -6,9 +6,9 @@ Marketing website for **Atherin**, a software development & digital technology c
 ## Stack
 
 - React 18 + TypeScript, Vite 5
-- Tailwind CSS 3 with Atherin design tokens (`tailwind.config.ts`, `src/index.css`)
+- Tailwind CSS 3 with Atherin's dark-first design tokens (`night` surfaces, `mist` text, `flare` accent, `aura` gradients — `tailwind.config.ts`, `src/index.css`)
 - shadcn/ui (Radix) primitives in `src/components/ui`
-- React Router 6 (code-split pages), Lucide icons — no animation library (CSS + `IntersectionObserver`)
+- React Router 6 (code-split pages), Lucide icons — no animation library: CSS keyframes, `IntersectionObserver` reveals and small hooks for scroll-linked (`use-scroll-progress`) and cursor (`use-ambient-pointer`) effects, all disabled under `prefers-reduced-motion`
 - [three.js](https://threejs.org) for the interactive hero centerpiece only — lazy-loaded on capable
   desktops; everyone else sees a pre-rendered still from `public/3d/`
 

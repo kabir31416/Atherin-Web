@@ -24,7 +24,7 @@ const Services = () => {
         eyebrow="Solutions"
         title={
           <>
-            Everything you need to build, launch and grow<span className="text-ember-500">.</span>
+            Everything you need to build, launch and <em className="text-gradient pr-1 font-serif font-normal italic">grow.</em>
           </>
         }
         description="Six disciplines delivered by one team that understands how every piece fits together — from the first line of code to the server it runs on."
@@ -34,9 +34,9 @@ const Services = () => {
             <a
               key={g.id}
               href={`#${g.id}`}
-              className="inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-ink-900"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-night-700 px-4 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-white/40"
             >
-              <span className="font-mono text-[11px] text-silver-500">{g.index}</span>
+              <span className="font-mono text-[11px] text-mist-400">{g.index}</span>
               {g.title}
             </a>
           ))}
@@ -49,7 +49,7 @@ const Services = () => {
           <section
             key={group.id}
             id={group.id}
-            className={cn("section border-t border-ink-900/[0.08]", gi % 2 === 0 ? "bg-white" : "")}
+            className={cn("section border-t border-white/[0.08]", gi % 2 === 0 ? "bg-night-800" : "")}
             aria-labelledby={`${group.id}-title`}
           >
             <div className="container-site grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
@@ -57,9 +57,9 @@ const Services = () => {
                 <div className="lg:sticky lg:top-28">
                   <span className="eyebrow">
                     <span className="eyebrow-dot" aria-hidden="true" />
-                    <span className="text-ink-900">{group.index}</span> / Solution
+                    <span className="text-mist-100">{group.index}</span> / Solution
                   </span>
-                  <h2 id={`${group.id}-title`} className="mt-5 text-display-lg text-ink-900">
+                  <h2 id={`${group.id}-title`} className="mt-5 text-display-lg text-mist-100">
                     {group.title}
                   </h2>
                   <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">{group.intro}</p>
@@ -86,10 +86,10 @@ const Services = () => {
                       >
                         <div>
                           <div className="flex items-center gap-4">
-                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink-900 text-white transition-colors duration-500 group-hover:bg-ember-500 group-hover:text-ink-900">
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-mist-100 transition-colors duration-500 group-hover:border-transparent group-hover:bg-flare-500 group-hover:text-night-900">
                               <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                             </span>
-                            <h3 className="text-2xl text-ink-900">{service.title}</h3>
+                            <h3 className="text-2xl text-mist-100">{service.title}</h3>
                           </div>
                           <p className="mt-6 text-base leading-relaxed text-muted-foreground">{service.description}</p>
                           <Button asChild variant="link" className="mt-6 h-auto whitespace-normal px-0 text-left">
@@ -99,11 +99,11 @@ const Services = () => {
                             </Link>
                           </Button>
                         </div>
-                        <ul className="space-y-3 border-t border-ink-900/[0.08] pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-                          <li className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-500">Includes</li>
+                        <ul className="space-y-3 border-t border-white/[0.08] pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+                          <li className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist-400">Includes</li>
                           {service.deliverables.map((d) => (
-                            <li key={d} className="flex items-start gap-2.5 text-[15px] text-ink-700">
-                              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ember" aria-hidden="true" />
+                            <li key={d} className="flex items-start gap-2.5 text-[15px] text-mist-200">
+                              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-flare-400" aria-hidden="true" />
                               {d}
                             </li>
                           ))}
@@ -114,8 +114,8 @@ const Services = () => {
                 })}
                 {group.id === "cloud" && (
                   <Reveal>
-                    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-ink-900/15 p-7 sm:flex-row sm:items-center">
-                      <p className="text-[15px] text-ink-700">Looking for hosting prices or to manage an existing service?</p>
+                    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-white/15 p-7 sm:flex-row sm:items-center">
+                      <p className="text-[15px] text-mist-200">Looking for hosting prices or to manage an existing service?</p>
                       <div className="flex flex-wrap gap-2">
                         <Button asChild size="sm">
                           <Link to="/pricing">Hosting plans</Link>

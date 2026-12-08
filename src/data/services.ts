@@ -47,7 +47,7 @@ export const serviceGroups: ServiceGroup[] = [
     tagline: "Custom software, UI/UX and long-term support",
     intro: "Bespoke software designed around how your business works — planned, designed, tested and supported for the long run.",
     image: "/3d/modules.webp",
-    imageAlt: "Chrome modules connected by metal rods, one highlighted in orange",
+    imageAlt: "Dark chrome modules connected by metal rods, highlighted in orange and violet",
   },
   {
     id: "web",
@@ -56,7 +56,7 @@ export const serviceGroups: ServiceGroup[] = [
     tagline: "Websites, web apps, WordPress and e-commerce",
     intro: "Fast, secure websites, web applications and online stores that look sharp and turn visitors into customers.",
     image: "/3d/browser.webp",
-    imageAlt: "Floating chrome browser window with interface blocks",
+    imageAlt: "Floating dark browser window with interface blocks and an orange highlight",
   },
   {
     id: "mobile",
@@ -65,7 +65,7 @@ export const serviceGroups: ServiceGroup[] = [
     tagline: "Android & iOS apps from one codebase",
     intro: "Mobile apps that feel at home on every device — from first MVP to full product and store release.",
     image: "/3d/phone.webp",
-    imageAlt: "Chrome smartphone showing an app interface",
+    imageAlt: "Smartphone showing an app interface, edged in warm light",
   },
   {
     id: "cloud",
@@ -74,7 +74,7 @@ export const serviceGroups: ServiceGroup[] = [
     tagline: "Domains, NVMe hosting and server management",
     intro: "The infrastructure your product runs on: the right domain, fast hosting and well-managed servers.",
     image: "/3d/globe.webp",
-    imageAlt: "Dark globe with silver grid lines and an orbiting ring",
+    imageAlt: "Dark globe with silver grid lines and an orbiting ring with a violet satellite",
   },
   {
     id: "automation",
@@ -83,7 +83,7 @@ export const serviceGroups: ServiceGroup[] = [
     tagline: "Workflows, integrations and automated reports",
     intro: "Connect the tools you already use and automate repetitive work, so your team can focus on what matters.",
     image: "/3d/flow.webp",
-    imageAlt: "Chrome nodes linked by a metal pipeline with orange pulses",
+    imageAlt: "Chrome nodes linked by a metal pipeline, accented in violet and orange",
   },
   {
     id: "enterprise",

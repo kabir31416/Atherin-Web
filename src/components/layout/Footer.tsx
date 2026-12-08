@@ -10,16 +10,21 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-dark mt-0" aria-labelledby="footer-title">
+    <footer className="relative isolate mt-0 overflow-hidden bg-night-950 text-mist-100" aria-labelledby="footer-title">
       <h2 id="footer-title" className="sr-only">
         Site footer
       </h2>
-      <div className="bg-grid-dark absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" aria-hidden="true" />
+      <div className="bg-grid absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" aria-hidden="true" />
+      <div
+        className="absolute bottom-[-30%] left-1/2 -z-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full"
+        style={{ background: "radial-gradient(closest-side, rgba(143,107,255,0.16), rgba(255,116,61,0.08) 60%, transparent)" }}
+        aria-hidden="true"
+      />
       <div className="container-site pb-10 pt-20 sm:pt-24">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo tone="light" />
-            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-silver-300">
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-mist-300">
               Software development and digital technology partner — websites, apps, custom software and the infrastructure to run them.
             </p>
             {socials.length > 0 && (
@@ -31,7 +36,7 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Atherin on ${s.label}`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-silver-200 transition-colors hover:border-ember-500 hover:text-white"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-mist-200 transition-colors hover:border-flare-500 hover:text-mist-50"
                     >
                       <SocialIcon label={s.label} className="h-4 w-4" />
                     </a>
@@ -43,11 +48,11 @@ const Footer = () => {
 
           <nav className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8" aria-label="Footer">
             <div>
-              <h3 className="eyebrow text-silver-400">Solutions</h3>
+              <h3 className="eyebrow">Solutions</h3>
               <ul className="mt-5 space-y-3">
                 {serviceGroups.map((g) => (
                   <li key={g.id}>
-                    <Link to={`/services#${g.id}`} className="link-underline text-[15px] text-silver-200 hover:text-white">
+                    <Link to={`/services#${g.id}`} className="link-underline text-[15px] text-mist-300 hover:text-mist-50">
                       {g.title}
                     </Link>
                   </li>
@@ -55,39 +60,39 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow text-silver-400">Company</h3>
+              <h3 className="eyebrow">Company</h3>
               <ul className="mt-5 space-y-3">
                 {navLinks.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="link-underline text-[15px] text-silver-200 hover:text-white">
+                    <Link to={l.to} className="link-underline text-[15px] text-mist-300 hover:text-mist-50">
                       {l.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <a href={site.clientAreaUrl} className="link-underline inline-flex items-center gap-1 text-[15px] text-silver-200 hover:text-white">
+                  <a href={site.clientAreaUrl} className="link-underline inline-flex items-center gap-1 text-[15px] text-mist-300 hover:text-mist-50">
                     Client Area <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </li>
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="eyebrow text-silver-400">Contact</h3>
-              <ul className="mt-5 space-y-4 text-[15px] text-silver-200">
+              <h3 className="eyebrow">Contact</h3>
+              <ul className="mt-5 space-y-4 text-[15px] text-mist-300">
                 <li>
-                  <a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-3 hover:text-white">
-                    <Mail className="h-4 w-4 text-ember-400" aria-hidden="true" />
+                  <a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-3 hover:text-mist-50">
+                    <Mail className="h-4 w-4 text-flare-400" aria-hidden="true" />
                     {site.contact.email}
                   </a>
                 </li>
                 <li>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-white">
-                    <MessageCircle className="h-4 w-4 text-ember-400" aria-hidden="true" />
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-mist-50">
+                    <MessageCircle className="h-4 w-4 text-flare-400" aria-hidden="true" />
                     {site.contact.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-ember-400" aria-hidden="true" />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-flare-400" aria-hidden="true" />
                   <address className="not-italic leading-relaxed">
                     {site.contact.address.map((line) => (
                       <span key={line} className="block">
@@ -103,13 +108,13 @@ const Footer = () => {
 
         {/* Oversized wordmark */}
         <p
-          className="pointer-events-none mt-20 select-none bg-gradient-to-b from-white/[0.14] to-white/0 bg-clip-text text-center font-display text-[22vw] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent lg:text-[17rem]"
+          className="pointer-events-none mt-24 select-none bg-[linear-gradient(180deg,rgba(245,245,247,0.2),rgba(245,245,247,0)_85%)] bg-clip-text text-center font-display text-[23vw] font-extrabold uppercase leading-[0.78] tracking-[-0.06em] text-transparent lg:text-[15.5rem]"
           aria-hidden="true"
         >
           atherin
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-silver-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.08] pt-8 text-sm text-mist-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Atherin. All rights reserved.</p>
           <p className="font-mono text-xs uppercase tracking-[0.18em]">Puthia · Rajshahi · Bangladesh</p>
         </div>

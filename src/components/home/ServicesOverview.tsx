@@ -22,12 +22,18 @@ const layout: Record<string, { variant: "default" | "wide" | "dark"; span: strin
 };
 
 const ServicesOverview = () => (
-  <section id="services" className="section" aria-labelledby="services-title">
+  <section id="services" className="section relative" aria-labelledby="services-title">
     <div className="container-site">
       <SectionHeading
         index="01"
         eyebrow="Solutions"
-        title={<span id="services-title">Everything your product needs — engineered by one team.</span>}
+        size="xl"
+        title={
+          <span id="services-title">
+            Everything your product needs, <em className="text-gradient-warm pr-1 font-serif font-normal italic">engineered</em> by one
+            team.
+          </span>
+        }
         description="Six disciplines, one partner. Pick a starting point or let us shape the right combination for your project."
         action={
           <Button asChild variant="outline" size="lg">
@@ -41,7 +47,7 @@ const ServicesOverview = () => (
 
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
         {serviceGroups.map((g, i) => (
-          <Reveal key={g.id} delay={(i % 3) * 80} className={`h-full ${layout[g.id].span}`}>
+          <Reveal key={g.id} delay={(i % 3) * 90} variant="scale" className={`h-full ${layout[g.id].span}`}>
             <ServiceGroupCard group={g} variant={layout[g.id].variant} />
           </Reveal>
         ))}

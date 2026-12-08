@@ -14,6 +14,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        serif: ["'Instrument Serif'", "Georgia", "'Times New Roman'", "serif"],
         display: ["'Inter Tight'", "Inter", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
@@ -61,38 +62,43 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        /* Brand scales — monochrome technology palette + burnt-orange accent */
-        ink: {
-          DEFAULT: "#111111",
-          900: "#111111",
-          800: "#1A1A1A",
-          700: "#242424",
-          600: "#2E2E2E",
-          500: "#3D3D3D",
+        /* ---- Atherin dark system ---------------------------------- */
+        /* Surfaces: canvas → section → card → elevated → border */
+        night: {
+          DEFAULT: "#09090D",
+          950: "#060609",
+          900: "#09090D",
+          800: "#111116",
+          700: "#17171F",
+          600: "#20202A",
+          500: "#30303B",
+          400: "#45454F",
         },
-        paper: {
-          DEFAULT: "#F7F7F5",
-          50: "#FBFBFA",
-          100: "#F7F7F5",
-          200: "#E9E9E7",
+        /* Text */
+        mist: {
+          DEFAULT: "#F5F5F7",
+          50: "#FFFFFF",
+          100: "#F5F5F7",
+          200: "#D6D6DE",
+          300: "#A3A3B0",
+          400: "#8B8B98", /* small muted text — 5.7:1 on night-900 */
+          500: "#737380", /* decorative / large text only */
         },
-        silver: {
-          100: "#E9E9E7",
-          200: "#DADAD8",
-          300: "#C8C8C6",
-          400: "#929292",
-          500: "#5C5C5C",
+        /* Signature accent */
+        flare: {
+          200: "#FFC7B0",
+          300: "#FFAA87",
+          400: "#FF8E5F",
+          500: "#FF743D",
+          600: "#EB5F27",
+          700: "#C44A18",
         },
-        ember: {
-          50: "#FDF2EA",
-          100: "#FBE3D3",
-          200: "#F7C6A6",
-          300: "#F3A777",
-          400: "#EF8C51",
-          500: "#E87532",
-          600: "#D4631F",
-          700: "#A84A15",
-          800: "#8A3C10",
+        /* Gradient stops — use sparingly */
+        aura: {
+          orange: "#FF743D",
+          pink: "#FF4F9A",
+          violet: "#8F6BFF",
+          blue: "#3D8BFF",
         },
       },
       transitionTimingFunction: {
@@ -105,16 +111,20 @@ export default {
         "4xl": "2rem",
       },
       fontSize: {
+        /* Oversized uppercase hero */
+        "display-mega": ["clamp(3rem, 10.6vw, 10.5rem)", { lineHeight: "0.86", letterSpacing: "-0.055em" }],
         "display-hero": ["clamp(2.6rem, 5.2vw, 4.85rem)", { lineHeight: "1", letterSpacing: "-0.04em" }],
-        "display-2xl": ["clamp(2.75rem, 6.4vw, 5.75rem)", { lineHeight: "1", letterSpacing: "-0.038em" }],
-        "display-xl": ["clamp(2.25rem, 4.6vw, 4rem)", { lineHeight: "1.02", letterSpacing: "-0.04em" }],
-        "display-lg": ["clamp(1.875rem, 3.4vw, 3rem)", { lineHeight: "1.06", letterSpacing: "-0.035em" }],
+        "display-2xl": ["clamp(2.75rem, 7.2vw, 6.75rem)", { lineHeight: "0.95", letterSpacing: "-0.045em" }],
+        "display-xl": ["clamp(2.25rem, 5vw, 4.5rem)", { lineHeight: "1", letterSpacing: "-0.042em" }],
+        "display-lg": ["clamp(1.95rem, 3.6vw, 3.25rem)", { lineHeight: "1.04", letterSpacing: "-0.036em" }],
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(17,17,17,0.04), 0 8px 24px -12px rgba(17,17,17,0.10)",
-        lift: "0 2px 4px rgba(17,17,17,0.04), 0 24px 48px -20px rgba(17,17,17,0.22)",
-        panel: "0 1px 0 rgba(255,255,255,0.7) inset, 0 24px 60px -28px rgba(17,17,17,0.35)",
-        ember: "0 12px 30px -12px rgba(232,117,50,0.65)",
+        soft: "0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -24px rgba(0,0,0,0.8)",
+        lift: "0 1px 0 rgba(255,255,255,0.06) inset, 0 30px 60px -28px rgba(0,0,0,0.9)",
+        panel: "0 1px 0 rgba(255,255,255,0.08) inset, 0 30px 80px -30px rgba(0,0,0,0.9)",
+        flare: "0 14px 40px -14px rgba(255,116,61,0.75)",
+        violet: "0 14px 40px -14px rgba(143,107,255,0.7)",
+        aura: "0 18px 50px -18px rgba(255,79,154,0.55), 0 10px 30px -16px rgba(255,116,61,0.6)",
       },
       keyframes: {
         "accordion-down": {
@@ -136,6 +146,7 @@ export default {
           "50%": { opacity: "0.35" },
         },
         marquee: { to: { transform: "translateX(-50%)" } },
+        "marquee-reverse": { from: { transform: "translateX(-50%)" }, to: { transform: "translateX(0)" } },
         "fade-up": {
           from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -151,6 +162,8 @@ export default {
         "float-late": "float 8s ease-in-out 1.5s infinite",
         "pulse-dot": "pulse_dot 2.4s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
+        "marquee-slow": "marquee 60s linear infinite",
+        "marquee-reverse": "marquee-reverse 55s linear infinite",
         "fade-up": "fade-up 0.8s cubic-bezier(0.22,1,0.36,1) both",
       },
     },
