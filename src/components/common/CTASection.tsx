@@ -10,6 +10,8 @@ import Reveal from "./Reveal";
 interface CTASectionProps {
   title?: ReactNode;
   description?: string;
+  /** Primary button label */
+  ctaLabel?: string;
 }
 
 const defaultTitle = (
@@ -25,6 +27,7 @@ const defaultTitle = (
 const CTASection = ({
   title = defaultTitle,
   description = "Tell us what you want to build — a website, an app, a system for your business — and we'll help you plan the best way to get there.",
+  ctaLabel = "Start Your Project",
 }: CTASectionProps) => {
   const ref = useRef<HTMLDivElement>(null);
   useScrollProgress(ref, { start: 1, end: 1 });
@@ -68,7 +71,7 @@ const CTASection = ({
               <Magnetic className="flex w-full sm:w-auto">
                 <Button asChild variant="accent" size="xl" className="w-full sm:w-auto">
                   <Link to="/contact">
-                    Start Your Project
+                    {ctaLabel}
                     <ArrowRight className="transition-transform group-hover/btn:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </Button>

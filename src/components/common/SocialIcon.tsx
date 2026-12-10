@@ -1,4 +1,4 @@
-import { Facebook, Github, Instagram, Linkedin, Twitter, type LucideIcon } from "lucide-react";
+import { Facebook, Github, Globe, Instagram, Linkedin, Twitter, type LucideIcon } from "lucide-react";
 
 const map: Record<string, LucideIcon> = {
   Facebook,
@@ -6,10 +6,11 @@ const map: Record<string, LucideIcon> = {
   GitHub: Github,
   Instagram,
   X: Twitter,
+  Website: Globe,
 };
 
 const SocialIcon = ({ label, className }: { label: string; className?: string }) => {
-  const Icon = map[label] ?? Facebook;
+  const Icon = map[label] ?? Globe;
   return <Icon className={className} aria-hidden="true" />;
 };
 
