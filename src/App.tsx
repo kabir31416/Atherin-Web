@@ -10,6 +10,10 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+// Atherin Developer Lab
+const ToolsLayout = lazy(() => import("./lab/components/ToolsLayout"));
+const Tools = lazy(() => import("./pages/Tools"));
+const ToolPage = lazy(() => import("./pages/ToolPage"));
 
 const App = () => (
   <BrowserRouter>
@@ -21,6 +25,10 @@ const App = () => (
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/tools" element={<ToolsLayout />}>
+          <Route index element={<Tools />} />
+          <Route path=":slug" element={<ToolPage />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

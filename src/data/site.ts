@@ -34,6 +34,7 @@ export const navLinks = [
   { label: "Services", to: "/services" },
   { label: "Portfolio", to: "/portfolio" },
   { label: "Pricing", to: "/pricing" },
+  { label: "Dev Lab", to: "/tools" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;

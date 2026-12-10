@@ -1,0 +1,135 @@
+/* Atherin Developer Lab — workspace primitives (scoped to the lazy /tools chunk) */
+
+.lab-panel {
+  @apply relative rounded-2xl border border-white/[0.07] bg-night-800/80 shadow-soft;
+}
+.lab-panel-head {
+  @apply flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2;
+}
+.lab-panel-title {
+  @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist-400;
+}
+
+.lab-btn-ghost {
+  @apply inline-flex h-8 items-center gap-1.5 rounded-lg border border-transparent px-2.5 text-[12.5px] font-medium text-mist-300 transition-colors duration-200;
+}
+.lab-btn-ghost:hover:not(:disabled) {
+  @apply border-white/10 bg-white/[0.05] text-mist-100;
+}
+.lab-btn-ghost:focus-visible {
+  @apply outline-none ring-2 ring-flare-500;
+}
+.lab-btn-ghost:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+.lab-btn-ghost svg {
+  @apply h-3.5 w-3.5 shrink-0;
+}
+
+.lab-input {
+  @apply h-10 w-full rounded-xl border border-white/10 bg-night-900/80 px-3 font-mono text-[13px] text-mist-100 placeholder:text-mist-400 transition-colors;
+}
+.lab-input:focus {
+  @apply border-flare-500/60 outline-none ring-2 ring-flare-500/25;
+}
+.lab-input[aria-invalid="true"] {
+  @apply border-red-400/60;
+}
+
+.lab-label {
+  @apply mb-1.5 block text-[12.5px] font-medium text-mist-200;
+}
+.lab-hint {
+  @apply mt-1 text-[12px] text-mist-400;
+}
+
+/* Code editor surface with line gutter */
+.lab-code {
+  @apply relative flex min-h-0 overflow-hidden rounded-b-2xl bg-night-900/60;
+}
+.lab-code textarea,
+.lab-code pre {
+  @apply m-0 w-full resize-none bg-transparent p-3 font-mono text-[12.5px] leading-[1.6] text-mist-100 outline-none;
+  tab-size: 2;
+}
+.lab-code textarea::placeholder {
+  @apply text-mist-400;
+}
+.lab-gutter {
+  @apply select-none border-r border-white/[0.05] py-3 pl-3 pr-2 text-right font-mono text-[12.5px] leading-[1.6] text-mist-400;
+}
+
+/* Status chips */
+.lab-chip {
+  @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.1em];
+}
+.lab-chip-pass {
+  @apply border-emerald-400/25 bg-emerald-400/[0.07] text-emerald-300;
+}
+.lab-chip-warn {
+  @apply border-amber-400/25 bg-amber-400/[0.07] text-amber-300;
+}
+.lab-chip-fail,
+.lab-chip-error {
+  @apply border-red-400/30 bg-red-400/[0.08] text-red-300;
+}
+.lab-chip-info {
+  @apply border-sky-400/25 bg-sky-400/[0.06] text-sky-300;
+}
+
+/* Subtle cybersecurity pattern behind the lab */
+.lab-backdrop {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.4) 40%, transparent 85%);
+}
+
+.lab-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+/* Regex highlight marks */
+.lab-mark {
+  @apply rounded-[3px] bg-flare-500/25 text-mist-100 ring-1 ring-flare-500/40;
+}
+.lab-mark:nth-of-type(even) {
+  @apply bg-aura-violet/25 ring-aura-violet/40;
+}
+
+/* Diff lines */
+.lab-diff-add {
+  @apply bg-emerald-400/[0.09] text-emerald-200;
+}
+.lab-diff-del {
+  @apply bg-red-400/[0.09] text-red-200;
+}
+
+/* Range input */
+.lab-range {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-night-500;
+  accent-color: #ff743d;
+}
+.lab-range::-webkit-slider-thumb {
+  @apply h-4 w-4 appearance-none rounded-full border-2 border-night-900 bg-flare-500 shadow-flare;
+}
+.lab-range::-moz-range-thumb {
+  @apply h-4 w-4 rounded-full border-2 border-night-900 bg-flare-500;
+}
+.lab-range:focus-visible {
+  @apply outline-none ring-2 ring-flare-500/50;
+}
+
+/* Checkerboard for alpha previews */
+.lab-checker {
+  background-color: #1c1c24;
+  background-image:
+    linear-gradient(45deg, #2a2a34 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2a34 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2a34 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2a34 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
