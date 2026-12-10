@@ -38,6 +38,7 @@ All business content lives in `src/data/` — no layout code needs to change:
 | `tech.ts` | Technology stack (logos: `tech-logos.ts`, Simple Icons, CC0) |
 | `projects.ts` | Portfolio — add genuine projects; sections appear automatically |
 | `testimonials.ts` | Client quotes — add genuine ones; the section appears automatically |
+| `team.ts` | Team page members (name, role, bio, expertise, portrait paths in `public/team/`, socials). Currently placeholders: see `teamIsPlaceholder` |
 
 ## 3D visuals
 
@@ -72,13 +73,15 @@ tools).
   or set `VITE_LAB_API_BASE`. Without the API the browser tools still work and the domain tools say
   the API is unavailable.
 
-Full details: [`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md).
+Full details: [`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md) ·
+[`docs/ATHERIN_PRELAUNCH_REPORT.md`](docs/ATHERIN_PRELAUNCH_REPORT.md).
 
 ## Routes
 
-`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact`, `/tools`, `/tools/<tool>` and a branded 404.
+`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/team`, `/contact`, `/privacy`, `/terms`, `/tools`, `/tools/<tool>` and a branded 404.
 The host must serve `index.html` for unknown paths (SPA fallback).
 
 Docs: [`docs/ATHERIN_UI_AUDIT.md`](docs/ATHERIN_UI_AUDIT.md) ·
 [`docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md`](docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md) ·
-[`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md)
+[`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md) ·
+[`docs/ATHERIN_PRELAUNCH_REPORT.md`](docs/ATHERIN_PRELAUNCH_REPORT.md)

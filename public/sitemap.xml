@@ -5,7 +5,10 @@
   <url><loc>https://atherin.cc/portfolio</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://atherin.cc/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://atherin.cc/about</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://atherin.cc/team</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://atherin.cc/contact</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://atherin.cc/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://atherin.cc/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://atherin.cc/tools</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://atherin.cc/tools/json-formatter</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://atherin.cc/tools/regex-tester</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
