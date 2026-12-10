@@ -38,7 +38,7 @@ All business content lives in `src/data/` — no layout code needs to change:
 | `tech.ts` | Technology stack (logos: `tech-logos.ts`, Simple Icons, CC0) |
 | `projects.ts` | Portfolio — add genuine projects; sections appear automatically |
 | `testimonials.ts` | Client quotes — add genuine ones; the section appears automatically |
-| `team.ts` | Team page members (name, role, bio, expertise, portrait paths in `public/team/`, socials). Currently placeholders: see `teamIsPlaceholder` |
+| `team.ts` | Team page members (name, role, bio, expertise, socials). Add photos to `public/team/` and set each member's `image`; without one, an initials monogram is shown |
 
 ## 3D visuals
 

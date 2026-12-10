@@ -1,23 +1,21 @@
 /**
  * Atherin team — the single source of truth for the /team page.
  *
- * ⚠️  PLACEHOLDER CONTENT. Every member below is a temporary demo profile:
- *     the names, biographies and portraits are NOT real Atherin employees.
- *     Replace each entry with a real team member before launch, then set
- *     `teamIsPlaceholder` to false to remove the on-page preview notice.
+ * Adding a photo:
+ *   1. Put the portrait in /public/team/ — a 4:5 portrait, ideally ~800×1000 px
+ *      WebP or JPG (optionally also a ~480px-wide copy for `srcSm`).
+ *   2. Fill in that member's `image`, e.g.
+ *        image: { src: "/team/sahariar-kabir.webp", alt: "Sahariar Kabir", position: "50% 25%" },
+ *   Without an image, the member is shown with a monogram of their initials.
  *
- * To replace a member:
- *   1. Put their portrait in /public/team/ (4:5 portrait, ~800×1000 WebP, plus a
- *      ~480px-wide "-sm" version) and update `image.src` / `image.srcSm`.
- *   2. Edit name, role, intro, bio, expertise and socials.
- *   Empty social hrefs are not rendered, so leave them blank rather than guessing.
+ * Social links: leave `href` empty until you have the real URL — empty links are not shown.
  */
 
 export type TeamAccent = "orange" | "violet" | "pink" | "blue";
 export type TeamSocialLabel = "LinkedIn" | "GitHub" | "Facebook" | "Instagram" | "X" | "Website";
 
 export interface TeamMember {
-  /** Stable id, also used for the URL hash (/team#member-01) */
+  /** Stable id, also used for the element id (/team#sahariar-kabir) */
   id: string;
   name: string;
   role: string;
@@ -26,40 +24,31 @@ export interface TeamMember {
   /** Paragraphs shown in the profile dialog */
   bio: string[];
   expertise: string[];
-  image: {
+  image?: {
     /** ~800px wide, 4:5 */
     src: string;
-    /** ~480px wide, 4:5 — used on small screens and in the card grid */
-    srcSm: string;
-    alt: string;
-    /** CSS object-position, to keep faces in frame when cropped */
+    /** Optional ~480px-wide copy for cards */
+    srcSm?: string;
+    alt?: string;
+    /** CSS object-position, to keep the face in frame when cropped */
     position?: string;
   };
   socials: { label: TeamSocialLabel; href: string }[];
-  /** Light colour used for this member's hover glow */
+  /** Light colour used for this member's glow and monogram */
   accent: TeamAccent;
 }
 
-/** While true, /team shows a notice that the profiles are placeholders. */
-export const teamIsPlaceholder = true;
-
 export const team: TeamMember[] = [
   {
-    id: "member-01",
-    name: "Team Member 01",
-    role: "Founder & Creative Director",
-    intro: "Sets Atherin's creative and technical direction, and makes sure every project starts from the client's real goals.",
+    id: "sahariar-kabir",
+    name: "Sahariar Kabir",
+    role: "Founder · MERN Stack Developer",
+    intro: "Founded Atherin and leads its direction — and still builds, turning ideas into full-stack web applications with MongoDB, Express, React and Node.js.",
     bio: [
-      "Placeholder biography. The founder shapes how Atherin works: how projects are scoped, how design and engineering decisions are made, and how clients are looked after from the first conversation to long-term support.",
-      "Replace this text with the founder's own story, background and the work they care about most.",
+      "Sahariar founded Atherin to give businesses one dependable partner for everything digital — from the first website to custom software and the infrastructure that runs it.",
+      "As a MERN stack developer he stays hands-on: planning projects with clients, shaping product architecture and building full-stack applications end to end, while keeping every project focused on the client's real goals.",
     ],
-    expertise: ["Creative direction", "Product strategy", "Client partnerships", "Brand"],
-    image: {
-      src: "/team/member-01.webp",
-      srcSm: "/team/member-01-sm.webp",
-      alt: "Placeholder portrait for Team Member 01",
-      position: "50% 30%",
-    },
+    expertise: ["MongoDB", "Express.js", "React", "Node.js", "Product strategy", "Client partnerships"],
     socials: [
       { label: "LinkedIn", href: "" },
       { label: "GitHub", href: "" },
@@ -67,21 +56,15 @@ export const team: TeamMember[] = [
     accent: "orange",
   },
   {
-    id: "member-02",
-    name: "Team Member 02",
-    role: "Lead Software Engineer",
-    intro: "Leads architecture and code quality across Atherin's web, mobile and custom software projects.",
+    id: "sohanur-islam-shuvo",
+    name: "Sohanur Islam Shuvo",
+    role: "AI Engineer",
+    intro: "Brings artificial intelligence into Atherin's products — from smart features and automation to practical machine-learning solutions.",
     bio: [
-      "Placeholder biography. The lead engineer owns technical decisions: system architecture, code review, security practices and the release process that keeps projects stable after launch.",
-      "Replace this text with the engineer's real experience and favourite problems to solve.",
+      "Shuvo focuses on applying AI where it genuinely helps a business: intelligent features inside applications, automation of repetitive work, and turning data into useful insight.",
+      "He evaluates which models and tools fit each problem, integrates them safely into the products the team builds, and keeps solutions practical, measurable and maintainable.",
     ],
-    expertise: ["System architecture", "TypeScript", "APIs", "Code review", "Security"],
-    image: {
-      src: "/team/member-02.webp",
-      srcSm: "/team/member-02-sm.webp",
-      alt: "Placeholder portrait for Team Member 02",
-      position: "50% 25%",
-    },
+    expertise: ["Machine learning", "AI integration", "Python", "Automation", "Data analysis"],
     socials: [
       { label: "LinkedIn", href: "" },
       { label: "GitHub", href: "" },
@@ -89,87 +72,63 @@ export const team: TeamMember[] = [
     accent: "violet",
   },
   {
-    id: "member-03",
-    name: "Team Member 03",
-    role: "UI/UX Designer",
-    intro: "Turns requirements into clear user flows, wireframes and polished interfaces that people enjoy using.",
+    id: "juyel-rana",
+    name: "Md. Juyel Rana",
+    role: "Software Engineer",
+    intro: "Designs and builds reliable software — clean code, solid architecture and systems that are easy to maintain and extend.",
     bio: [
-      "Placeholder biography. The designer maps how people move through a product, tests ideas early with wireframes and prototypes, and builds the interface systems developers implement.",
-      "Replace this text with the designer's real background, process and portfolio highlights.",
+      "Juyel works across Atherin's custom software projects, turning requirements into well-structured, tested code — from business logic and APIs to the systems teams use every day.",
+      "He cares about maintainability: code that other engineers can read, systems that scale with the business, and releases that stay stable after launch.",
     ],
-    expertise: ["User research", "Wireframing", "Interface design", "Design systems", "Prototyping"],
-    image: {
-      src: "/team/member-03.webp",
-      srcSm: "/team/member-03-sm.webp",
-      alt: "Placeholder portrait for Team Member 03",
-      position: "50% 30%",
-    },
+    expertise: ["Software design", "Backend development", "APIs", "Databases", "Testing"],
     socials: [
       { label: "LinkedIn", href: "" },
-      { label: "Website", href: "" },
+      { label: "GitHub", href: "" },
     ],
     accent: "pink",
   },
   {
-    id: "member-04",
-    name: "Team Member 04",
-    role: "Full-Stack Developer",
-    intro: "Builds features end to end — from database and API to the interface your customers see.",
+    id: "saud-khan",
+    name: "Saud Khan",
+    role: "Network Engineer",
+    intro: "Keeps the infrastructure behind Atherin's work fast, secure and online — networks, servers and the connections between them.",
     bio: [
-      "Placeholder biography. The full-stack developer works across the whole product: data models, server logic, integrations and responsive front ends, with tests along the way.",
-      "Replace this text with the developer's real experience and the stacks they work with.",
+      "Saud looks after the infrastructure side of Atherin: designing and maintaining networks, configuring servers and making sure the services clients depend on stay reachable and secure.",
+      "He works closely with the hosting and server management services, troubleshooting connectivity, hardening systems and planning infrastructure that can grow with each client.",
     ],
-    expertise: ["React", "Node.js", "Databases", "WordPress", "Integrations"],
-    image: {
-      src: "/team/member-04.webp",
-      srcSm: "/team/member-04-sm.webp",
-      alt: "Placeholder portrait for Team Member 04",
-      position: "50% 22%",
-    },
+    expertise: ["Network design", "Routing & switching", "Server infrastructure", "Network security", "Troubleshooting"],
     socials: [
-      { label: "GitHub", href: "" },
       { label: "LinkedIn", href: "" },
+      { label: "Facebook", href: "" },
     ],
     accent: "blue",
   },
   {
-    id: "member-05",
-    name: "Team Member 05",
-    role: "Mobile App Developer",
-    intro: "Builds Android and iOS apps that feel at home on every device, from first release to app-store updates.",
+    id: "saiful-islam",
+    name: "Md. Saiful Islam",
+    role: "Advisor · Dentist",
+    intro: "A practising dentist who advises Atherin, bringing the perspective of a professional who relies on technology to serve people every day.",
     bio: [
-      "Placeholder biography. The mobile developer turns designs into fast, reliable apps, handles device testing and store releases, and keeps apps up to date as platforms change.",
-      "Replace this text with the developer's real experience and the apps they have shipped.",
+      "Dr. Saiful Islam advises Atherin from outside the technology industry. As a dentist, he brings first-hand insight into how professionals and service businesses actually use software — and what they need from it.",
+      "His perspective helps the team keep solutions practical, trustworthy and centred on the people who use them, especially for healthcare and service-focused clients.",
     ],
-    expertise: ["Android", "iOS", "Cross-platform", "App store releases", "Performance"],
-    image: {
-      src: "/team/member-05.webp",
-      srcSm: "/team/member-05-sm.webp",
-      alt: "Placeholder portrait for Team Member 05",
-      position: "50% 22%",
-    },
+    expertise: ["Advisory", "Healthcare perspective", "Professional services", "User needs"],
     socials: [
       { label: "LinkedIn", href: "" },
-      { label: "GitHub", href: "" },
+      { label: "Facebook", href: "" },
     ],
     accent: "violet",
   },
   {
-    id: "member-06",
-    name: "Team Member 06",
-    role: "Digital Solutions Specialist",
-    intro: "Helps businesses choose the right mix of domains, hosting, automation and tools — and keeps it running.",
+    id: "murad-hasan",
+    name: "Murad Hasan",
+    role: "SEO Specialist",
+    intro: "Helps clients get found — making sure the websites Atherin builds are visible, fast and ready to rank in search.",
     bio: [
-      "Placeholder biography. The solutions specialist is the first technical point of contact: scoping needs, setting up domains, hosting and email, and automating the repetitive work that slows teams down.",
-      "Replace this text with the specialist's real background and the clients they support.",
+      "Murad leads search engine optimisation at Atherin. He researches what customers search for, structures sites and content around it, and makes sure every launch is technically sound for search engines.",
+      "From keyword research and on-page optimisation to technical audits and performance, he helps clients turn their website into a steady source of visitors and enquiries.",
     ],
-    expertise: ["Domains & hosting", "Business automation", "Server management", "Client support"],
-    image: {
-      src: "/team/member-06.webp",
-      srcSm: "/team/member-06-sm.webp",
-      alt: "Placeholder portrait for Team Member 06",
-      position: "50% 25%",
-    },
+    expertise: ["Technical SEO", "Keyword research", "On-page SEO", "Content strategy", "Site performance"],
     socials: [
       { label: "LinkedIn", href: "" },
       { label: "Facebook", href: "" },
@@ -184,4 +143,12 @@ export const accentRgb: Record<TeamAccent, string> = {
   violet: "143,107,255",
   pink: "255,79,154",
   blue: "61,139,255",
+};
+
+/** "Md. Juyel Rana" → "JR": first and last name initials, ignoring the "Md." prefix */
+export const initialsOf = (name: string) => {
+  const parts = name.split(/\s+/).filter((p) => p && !/^md\.?$/i.test(p));
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
 };

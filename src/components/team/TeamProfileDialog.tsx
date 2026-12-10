@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import SocialIcon from "@/components/common/SocialIcon";
-import { accentRgb, teamIsPlaceholder, type TeamMember } from "@/data/team";
+import { accentRgb, type TeamMember } from "@/data/team";
+import TeamPortrait from "./TeamPortrait";
 
 interface TeamProfileDialogProps {
   members: TeamMember[];
@@ -64,16 +65,7 @@ const TeamProfileDialog = ({
             <div className="relative max-h-[92dvh] w-full animate-fade-up overflow-y-auto rounded-t-[28px] border border-white/10 bg-night-800 shadow-panel sm:w-[min(1040px,100%)] sm:rounded-[32px]">
               <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-night-700 md:aspect-auto md:min-h-[560px]">
-                  <img
-                    key={member.id}
-                    src={member.image.src}
-                    alt={member.image.alt}
-                    width={800}
-                    height={1000}
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full animate-fade-up object-cover"
-                    style={{ objectPosition: member.image.position }}
-                  />
+                  <TeamPortrait key={member.id} member={member} size="lg" eager className="animate-fade-up" />
                   <div
                     className="absolute inset-0 mix-blend-screen"
                     style={{
@@ -92,11 +84,6 @@ const TeamProfileDialog = ({
                     <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] text-mist-400">
                       Profile {pad(index + 1)} / {pad(members.length)}
                     </span>
-                    {teamIsPlaceholder && (
-                      <span className="whitespace-nowrap rounded-full border border-flare-500/30 bg-flare-500/10 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-flare-300">
-                        Placeholder profile
-                      </span>
-                    )}
                   </div>
 
                   <DialogPrimitive.Title className="mt-6 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-mist-100">

@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Info } from "lucide-react";
 import Reveal from "@/components/common/Reveal";
-import { team, teamIsPlaceholder } from "@/data/team";
+import { team } from "@/data/team";
 import { cn } from "@/lib/utils";
 import TeamCard from "./TeamCard";
 import TeamProfileDialog from "./TeamProfileDialog";
@@ -42,19 +41,10 @@ const TeamShowcase = () => {
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
             <p className="text-[15.5px] leading-relaxed text-mist-300">
-              Designers, engineers and problem-solvers who plan, build and support every project together. Select anyone to read their profile.
+              Developers, engineers, specialists and advisors who plan, build and support every project together. Select anyone to read their profile.
             </p>
           </Reveal>
         </div>
-
-        {teamIsPlaceholder && (
-          <Reveal className="mt-10" delay={160}>
-            <p className="inline-flex items-start gap-2.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-[13.5px] leading-relaxed text-mist-300">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-flare-400" aria-hidden="true" />
-              Team profiles are being prepared. The names, portraits and biographies shown here are placeholders and will be replaced with our real team.
-            </p>
-          </Reveal>
-        )}
 
         <ul className="mt-16 grid gap-x-6 gap-y-16 sm:grid-cols-2 sm:gap-x-8 lg:mt-24 lg:grid-cols-12 lg:gap-y-24" role="list">
           {team.map((member, i) => {

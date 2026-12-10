@@ -6,6 +6,7 @@ import NetworkBackdrop from "@/components/common/NetworkBackdrop";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { accentRgb, team } from "@/data/team";
 import { cn } from "@/lib/utils";
+import TeamPortrait from "./TeamPortrait";
 
 /**
  * Portrait constellation: four portraits in different organic frames, linked by
@@ -118,16 +119,7 @@ const TeamHero = () => {
                   <div
                     className={cn("relative overflow-hidden border border-white/10 bg-night-700 shadow-lift", shape)}
                   >
-                    <img
-                      src={member.image.srcSm}
-                      alt=""
-                      width={480}
-                      height={600}
-                      decoding="async"
-                      fetchPriority={m === 0 ? "high" : "auto"}
-                      className="h-full w-full object-cover grayscale-[0.85] contrast-[1.05]"
-                      style={{ objectPosition: member.image.position }}
-                    />
+                    <TeamPortrait member={member} decorative eager={m === 0} className="grayscale-[0.85] contrast-[1.05]" />
                     <div className="absolute inset-0" style={{ background: `linear-gradient(160deg, rgba(${accentRgb[member.accent]},0.28), transparent 55%)`, mixBlendMode: "screen" }} />
                   </div>
                 </div>

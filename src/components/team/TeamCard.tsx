@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { accentRgb, type TeamMember } from "@/data/team";
 import { cn } from "@/lib/utils";
+import TeamPortrait from "./TeamPortrait";
 
 interface TeamCardProps {
   member: TeamMember;
@@ -43,18 +44,7 @@ const TeamCard = ({ member, index, total, frame, className, onOpen }: TeamCardPr
         />
 
         <div className={cn("team-frame relative overflow-hidden bg-night-700", frame)}>
-          <img
-            src={member.image.srcSm}
-            srcSet={`${member.image.srcSm} 480w, ${member.image.src} 800w`}
-            sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
-            alt={member.image.alt}
-            width={480}
-            height={600}
-            loading="lazy"
-            decoding="async"
-            className="team-photo h-full w-full object-cover"
-            style={{ objectPosition: member.image.position }}
-          />
+          <TeamPortrait member={member} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" className="team-photo" />
           {/* Accent light sweep + bottom shade */}
           <div
             className="pointer-events-none absolute inset-0 opacity-50 mix-blend-screen transition-opacity duration-700 group-hover:opacity-100"
