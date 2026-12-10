@@ -20,6 +20,8 @@ npm run dev       # http://localhost:8080
 npm run build     # production build in dist/
 npm run preview   # serve the build
 npm run lint
+npm test          # unit tests (Lab libraries + Lab API security tests)
+npm run lab:server  # Developer Lab API on 127.0.0.1:8787 (dev mode, allows localhost origins)
 ```
 
 ## Editing content
@@ -54,10 +56,29 @@ Set `VITE_CONTACT_ENDPOINT` (see `.env.example`) to post inquiries to a form ser
 Without it, the form hands the message to the visitor's email app or WhatsApp — it never shows a
 fake "sent" message.
 
+## Developer Lab
+
+`/tools` is **Atherin Developer Lab** — 28 working utilities across six categories (developer, auth,
+website, cybersecurity, network, design). Code lives in `src/lab/` (registry, tool components,
+pure libraries with tests) and `server/lab/` (a zero-dependency Node API for the domain and network
+tools).
+
+- Most tools run entirely in the browser; their input never leaves the page and is never stored.
+  Favorites and recently used tools (slugs only) are kept in `localStorage`.
+- Domain tools (headers, SSL, DNS, SPF/DKIM/DMARC, robots, sitemap, redirects, meta preview, WHOIS,
+  public IP) call the Lab API, which has SSRF protection, private/reserved IP blocking, DNS pinning,
+  per-hop redirect validation, timeouts, size limits and rate limiting.
+- Production: run `npm run lab:start` (Node 22+) behind your web server and proxy `/api/lab` to it,
+  or set `VITE_LAB_API_BASE`. Without the API the browser tools still work and the domain tools say
+  the API is unavailable.
+
+Full details: [`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md).
+
 ## Routes
 
-`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact` and a branded 404.
+`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/contact`, `/tools`, `/tools/<tool>` and a branded 404.
 The host must serve `index.html` for unknown paths (SPA fallback).
 
 Docs: [`docs/ATHERIN_UI_AUDIT.md`](docs/ATHERIN_UI_AUDIT.md) ·
-[`docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md`](docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md)
+[`docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md`](docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md) ·
+[`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md)

@@ -11,6 +11,18 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    // Developer Lab API (run `npm run lab:server` alongside `npm run dev`)
+    proxy: {
+      "/api/lab": { target: "http://127.0.0.1:8787", changeOrigin: false },
+    },
+  },
+  preview: {
+    proxy: {
+      "/api/lab": { target: "http://127.0.0.1:8787", changeOrigin: false },
+    },
+  },
+  worker: {
+    format: "es",
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
