@@ -688,16 +688,10 @@
   0%, 15% { background-position: 100% 0; }
   60%, 100% { background-position: 0% 0; }
 }
-/* Fluid size: fills the row beside the logo tile ("ATHERIN" ≈ 3.8em wide at this tracking) */
-.footer-wordmark { font-size: calc((100vw - 48px) / 3.9); }
+/* Fluid size: a centred wordmark, roughly half the container width on desktop */
+.footer-wordmark { font-size: clamp(3.25rem, 16vw, 10rem); }
 @media (min-width: 640px) {
-  .footer-wordmark { font-size: calc((100vw - 48px - 128px - 32px) / 3.9); -webkit-text-stroke-width: 2px; }
-}
-@media (min-width: 1024px) {
-  .footer-wordmark { font-size: calc((100vw - 64px - 164px - 40px) / 3.9); }
-}
-@media (min-width: 1280px) {
-  .footer-wordmark { font-size: min(calc((100vw - 64px - 184px - 40px) / 3.9), 266px); }
+  .footer-wordmark { -webkit-text-stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .footer-glow,
