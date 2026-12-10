@@ -11,17 +11,21 @@
 import {
   ACESFilmicToneMapping,
   AdditiveBlending,
+  BackSide,
+  BoxGeometry,
   BufferGeometry,
   CanvasTexture,
   CatmullRomCurve3,
   Color,
   CylinderGeometry,
   DirectionalLight,
+  DoubleSide,
   EdgesGeometry,
   ExtrudeGeometry,
   Float32BufferAttribute,
   Group,
   IcosahedronGeometry,
+  Line,
   LineBasicMaterial,
   LineSegments,
   Mesh,
@@ -29,6 +33,7 @@ import {
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   Object3D,
+  OctahedronGeometry,
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
@@ -39,19 +44,21 @@ import {
   Shape,
   SphereGeometry,
   SRGBColorSpace,
+  TetrahedronGeometry,
   TorusGeometry,
   TubeGeometry,
   Vector3,
   WebGLRenderer,
 } from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
+/** Brand aura — matches the CSS tokens (flare / aura-*) */
 export const PALETTE = {
-  accent: new Color("#E87532"),
-  graphite: new Color("#242424"),
-  ink: new Color("#111111"),
-  ash: new Color("#C8C8C6"),
+  flare: new Color("#FF743D"),
+  violet: new Color("#8F6BFF"),
+  pink: new Color("#FF4F9A"),
+  blue: new Color("#3D8BFF"),
+  night: new Color("#09090D"),
 };
 
 /* ------------------------------------------------------------------ */
@@ -59,30 +66,42 @@ export const PALETTE = {
 /* ------------------------------------------------------------------ */
 
 export const materials = () => ({
-  chrome: new MeshStandardMaterial({ color: "#f2f2f0", metalness: 1, roughness: 0.14 }),
-  satin: new MeshStandardMaterial({ color: "#d9d9d6", metalness: 1, roughness: 0.38 }),
-  graphite: new MeshStandardMaterial({ color: "#1c1c1c", metalness: 0.6, roughness: 0.35 }),
-  screen: new MeshStandardMaterial({ color: "#0f0f10", metalness: 0.2, roughness: 0.25 }),
+  chrome: new MeshStandardMaterial({ color: "#ffffff", metalness: 1, roughness: 0.12 }),
+  satin: new MeshStandardMaterial({ color: "#c9c9d6", metalness: 1, roughness: 0.3 }),
+  graphite: new MeshStandardMaterial({ color: "#16161d", metalness: 0.7, roughness: 0.32 }),
+  screen: new MeshStandardMaterial({ color: "#0b0b10", metalness: 0.3, roughness: 0.2 }),
   glass: new MeshPhysicalMaterial({
     color: "#ffffff",
-    metalness: 0,
-    roughness: 0.08,
+    metalness: 0.1,
+    roughness: 0.04,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.28,
     clearcoat: 1,
-    clearcoatRoughness: 0.1,
+    clearcoatRoughness: 0.05,
+    iridescence: 1,
+    iridescenceIOR: 1.35,
+    iridescenceThicknessRange: [180, 620],
     depthWrite: false,
+    side: DoubleSide,
   }),
   accent: new MeshStandardMaterial({
-    color: "#d9601f",
-    metalness: 0.35,
-    roughness: 0.32,
-    emissive: PALETTE.accent,
-    emissiveIntensity: 0.12,
+    color: "#ff6a2e",
+    metalness: 0.4,
+    roughness: 0.28,
+    emissive: PALETTE.flare,
+    emissiveIntensity: 0.28,
   }),
-  glow: new MeshBasicMaterial({ color: PALETTE.accent, toneMapped: false }),
-  ui: new MeshBasicMaterial({ color: "#3a3a3c" }),
-  uiLight: new MeshBasicMaterial({ color: "#7a7a7c" }),
+  violet: new MeshStandardMaterial({
+    color: "#7d5cff",
+    metalness: 0.45,
+    roughness: 0.25,
+    emissive: PALETTE.violet,
+    emissiveIntensity: 0.25,
+  }),
+  glow: new MeshBasicMaterial({ color: PALETTE.flare, toneMapped: false }),
+  glowViolet: new MeshBasicMaterial({ color: PALETTE.violet, toneMapped: false }),
+  ui: new MeshBasicMaterial({ color: "#262632" }),
+  uiLight: new MeshBasicMaterial({ color: "#5d5d6e" }),
 });
 
 type Mats = ReturnType<typeof materials>;
@@ -98,6 +117,31 @@ export interface Stage {
   dispose: () => void;
 }
 
+/**
+ * "Aura studio" — a dark room lit by coloured softboxes. Rendered once into a
+ * PMREM so chrome surfaces pick up orange / violet / pink reflections without
+ * any per-frame cost.
+ */
+const auraStudio = () => {
+  const room = new Scene();
+  room.add(new Mesh(new BoxGeometry(30, 30, 30), new MeshBasicMaterial({ color: "#0d0d14", side: BackSide })));
+  const box = (w: number, h: number, color: string, intensity: number, pos: [number, number, number]) => {
+    const mat = new MeshBasicMaterial({ color: new Color(color).multiplyScalar(intensity), side: DoubleSide });
+    const m = new Mesh(new PlaneGeometry(w, h), mat);
+    m.position.set(...pos);
+    m.lookAt(0, 0, 0);
+    room.add(m);
+  };
+  box(34, 24, "#4a4a5c", 0.75, [0, 2, 11]); // broad dim panel behind camera — chrome body tone
+  box(7, 10, "#FF743D", 3.2, [-7, 1, 3]); // warm key, left
+  box(8, 10, "#8F6BFF", 3.4, [7, 0, -2]); // violet, right
+  box(7, 1.2, "#FF4F9A", 2.6, [2.5, 7, 1]); // pink strip, top
+  box(4, 2.2, "#ffffff", 5.5, [-1, 6.5, 6]); // white softbox for crisp highlights
+  box(3, 0.7, "#3D8BFF", 2.4, [-3, -6, 2]); // electric blue kicker, below
+  box(10, 2, "#1a1a24", 1, [0, -7, -4]); // floor bounce
+  return room;
+};
+
 export const createStage = (canvas: HTMLCanvasElement, opts: { dpr?: number; preserveDrawingBuffer?: boolean } = {}): Stage => {
   const renderer = new WebGLRenderer({
     canvas,
@@ -110,24 +154,30 @@ export const createStage = (canvas: HTMLCanvasElement, opts: { dpr?: number; pre
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.1;
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+  const studio = auraStudio();
+  const env = pmrem.fromScene(studio, 0.02).texture;
   scene.environment = env;
   pmrem.dispose();
+  studio.traverse((o) => {
+    const m = o as Mesh;
+    m.geometry?.dispose();
+    (m.material as MeshBasicMaterial | undefined)?.dispose?.();
+  });
 
-  // Key light (cool white, upper left) + burnt-orange rim (behind, right)
-  const key = new DirectionalLight("#ffffff", 1.6);
+  // Soft white key + coloured rims (orange behind-right, violet behind-left)
+  const key = new DirectionalLight("#ffffff", 1.1);
   key.position.set(-3, 4, 5);
   scene.add(key);
-  const rim = new PointLight(PALETTE.accent, 70, 14, 1.5);
+  const rim = new PointLight(PALETTE.flare, 80, 14, 1.5);
   rim.position.set(3.2, -1.4, -2.6);
   scene.add(rim);
-  const fill = new PointLight("#ffd9c2", 6, 12, 2);
-  fill.position.set(2.5, 2.5, 3);
-  scene.add(fill);
+  const rim2 = new PointLight(PALETTE.violet, 70, 14, 1.5);
+  rim2.position.set(-3.4, 1.8, -2.4);
+  scene.add(rim2);
 
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, 8.4);
@@ -163,6 +213,32 @@ const glowTexture = () => {
   return t;
 };
 
+/** A closed circle as a line with an orange → pink → violet → orange gradient. */
+const gradientRing = (radius: number, segments = 256) => {
+  const pos: number[] = [];
+  const col: number[] = [];
+  const stops = [PALETTE.flare, PALETTE.pink, PALETTE.violet, PALETTE.blue, PALETTE.flare];
+  const c = new Color();
+  for (let i = 0; i <= segments; i++) {
+    const a = (i / segments) * Math.PI * 2;
+    pos.push(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+    const f = (i / segments) * (stops.length - 1);
+    const k = Math.min(stops.length - 2, Math.floor(f));
+    c.copy(stops[k]).lerp(stops[k + 1], f - k);
+    col.push(c.r, c.g, c.b);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new Float32BufferAttribute(col, 3));
+  return new Line(g, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, toneMapped: false }));
+};
+
+/** Deterministic pseudo-random (so the poster and live scene match). */
+const rng = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
 /* ------------------------------------------------------------------ */
 /* Hero centerpiece                                                    */
 /* ------------------------------------------------------------------ */
@@ -172,50 +248,50 @@ export interface HeroRig {
   update: (t: number) => void;
 }
 
-export const buildHero = (m: Mats = materials(), opts: { plate?: boolean } = {}): HeroRig => {
+/**
+ * Chrome sphere inside a geodesic network shell, wrapped by orbital rings,
+ * with iridescent glass shards and a particle field.
+ * `minimal` drops shards & particles (used for the CTA still).
+ */
+export const buildHero = (m: Mats = materials(), opts: { minimal?: boolean } = {}): HeroRig => {
   const root = new Group();
+  const rand = rng(7);
 
-  // Faceted chrome core — the "digital sphere"
-  const coreGeo = new IcosahedronGeometry(1.18, 1);
-  const core = new Mesh(coreGeo, m.chrome);
-  core.material.flatShading = true;
+  // Mirror-chrome core — reflects the aura studio
+  const core = new Mesh(new SphereGeometry(1.12, 96, 96), m.chrome);
   root.add(core);
 
   // Geodesic network shell (edges) + data nodes on its vertices
-  const shellGeo = new IcosahedronGeometry(1.75, 1);
+  const shellGeo = new IcosahedronGeometry(1.72, 1);
   const shell = new LineSegments(
     new EdgesGeometry(shellGeo),
-    new LineBasicMaterial({ color: "#6f6f6f", transparent: true, opacity: 0.7 }),
+    new LineBasicMaterial({ color: "#9a9ab4", transparent: true, opacity: 0.32 }),
   );
   const nodes = new Points(
     dedupeVertices(shellGeo),
-    new PointsMaterial({
-      size: 0.11,
-      map: glowTexture(),
-      color: "#ffffff",
-      transparent: true,
-      depthWrite: false,
-      sizeAttenuation: true,
-    }),
+    new PointsMaterial({ size: 0.1, map: glowTexture(), color: "#ffffff", transparent: true, depthWrite: false, sizeAttenuation: true }),
   );
   const shellGroup = new Group();
   shellGroup.add(shell, nodes);
   root.add(shellGroup);
 
-  // Highlighted (orange) nodes
-  const hot = new Group();
+  // Highlighted nodes (orange / violet / pink)
   const hotPositions = dedupeVertices(shellGeo).getAttribute("position");
-  [2, 7, 11].forEach((i) => {
-    const s = new Mesh(new SphereGeometry(0.045, 16, 16), m.glow);
-    s.position.fromBufferAttribute(hotPositions, i);
-    hot.add(s);
+  [
+    [2, m.glow],
+    [7, m.glowViolet],
+    [11, m.glow],
+    [5, m.glowViolet],
+  ].forEach(([i, mat]) => {
+    const s = new Mesh(new SphereGeometry(0.045, 16, 16), mat as MeshBasicMaterial);
+    s.position.fromBufferAttribute(hotPositions, i as number);
+    shellGroup.add(s);
   });
-  shellGroup.add(hot);
 
-  // Orbital chrome rings
-  const ringA = new Mesh(new TorusGeometry(2.25, 0.032, 16, 220), m.chrome);
+  // Orbital rings: chrome, aura-gradient line, satin hairline
+  const ringA = new Mesh(new TorusGeometry(2.25, 0.03, 16, 220), m.chrome);
   ringA.rotation.set(Math.PI / 2.35, 0.18, 0);
-  const ringB = new Mesh(new TorusGeometry(2.6, 0.012, 12, 240), m.satin);
+  const ringB = gradientRing(2.6);
   ringB.rotation.set(Math.PI / 1.85, -0.55, 0.3);
   const ringC = new Mesh(new TorusGeometry(1.95, 0.008, 8, 200), m.satin);
   ringC.rotation.set(0.25, 0.9, 0);
@@ -223,35 +299,90 @@ export const buildHero = (m: Mats = materials(), opts: { plate?: boolean } = {})
 
   // Satellites travelling along rings
   const satA = new Mesh(new SphereGeometry(0.075, 24, 24), m.accent);
-  const satAHalo = new Points(
-    pointGeo([0, 0, 0]),
-    new PointsMaterial({ size: 0.6, map: glowTexture(), color: PALETTE.accent, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+  satA.add(
+    new Points(
+      pointGeo([0, 0, 0]),
+      new PointsMaterial({ size: 0.7, map: glowTexture(), color: PALETTE.flare, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+    ),
   );
-  satA.add(satAHalo);
-  const satB = new Mesh(new RoundedBoxGeometry(0.16, 0.16, 0.16, 3, 0.03), m.chrome);
+  const satB = new Mesh(new SphereGeometry(0.06, 20, 20), m.violet);
+  satB.add(
+    new Points(
+      pointGeo([0, 0, 0]),
+      new PointsMaterial({ size: 0.6, map: glowTexture(), color: PALETTE.violet, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+    ),
+  );
   ringA.add(satA);
   ringB.add(satB);
 
-  // Thin glass plate behind — the "layered glass" plane
-  const plate = new Mesh(new RoundedBoxGeometry(2.6, 1.7, 0.03, 4, 0.08), m.glass);
-  plate.position.set(-1.25, 0.95, -1.6);
-  plate.rotation.set(-0.12, 0.38, 0.05);
-  if (opts.plate !== false) root.add(plate);
+  // Iridescent glass shards
+  const shards: Mesh[] = [];
+  const particles = new Group();
+  if (!opts.minimal) {
+    (
+      [
+        [new OctahedronGeometry(0.34, 0), [-2.35, 1.25, 0.5]],
+        [new TetrahedronGeometry(0.3, 0), [2.25, -1.35, 0.7]],
+        [new OctahedronGeometry(0.2, 0), [1.75, 1.75, -0.6]],
+        [new TetrahedronGeometry(0.18, 0), [-1.9, -1.7, -0.3]],
+      ] as const
+    ).forEach(([geo, p], i) => {
+      const s = new Mesh(geo, i === 2 ? m.chrome : m.glass);
+      s.position.set(p[0], p[1], p[2]);
+      s.userData.base = p[1];
+      shards.push(s);
+      root.add(s);
+    });
+
+    // Particle field
+    const pos: number[] = [];
+    const col: number[] = [];
+    const pal = [PALETTE.flare, PALETTE.violet, PALETTE.pink, new Color("#ffffff"), new Color("#ffffff")];
+    for (let i = 0; i < 280; i++) {
+      const r = 2.4 + rand() * 1.6;
+      const th = rand() * Math.PI * 2;
+      const ph = Math.acos(2 * rand() - 1);
+      pos.push(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th) * 0.7, r * Math.cos(ph));
+      const c = pal[Math.floor(rand() * pal.length)];
+      col.push(c.r, c.g, c.b);
+    }
+    const pg = new BufferGeometry();
+    pg.setAttribute("position", new Float32BufferAttribute(pos, 3));
+    pg.setAttribute("color", new Float32BufferAttribute(col, 3));
+    particles.add(
+      new Points(
+        pg,
+        new PointsMaterial({
+          size: 0.05,
+          map: glowTexture(),
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          blending: AdditiveBlending,
+        }),
+      ),
+    );
+    root.add(particles);
+  }
 
   root.rotation.set(0.12, -0.35, 0);
 
   const update = (t: number) => {
     core.rotation.y = t * 0.12;
-    core.rotation.x = Math.sin(t * 0.2) * 0.15;
     shellGroup.rotation.y = -t * 0.07;
     shellGroup.rotation.z = Math.sin(t * 0.13) * 0.08;
     ringC.rotation.z = t * 0.1;
+    ringB.rotation.z = -t * 0.05;
     const a = t * 0.45;
     satA.position.set(Math.cos(a) * 2.25, Math.sin(a) * 2.25, 0);
     const b = -t * 0.3 + 2;
     satB.position.set(Math.cos(b) * 2.6, Math.sin(b) * 2.6, 0);
-    satB.rotation.set(t, t * 0.7, 0);
-    plate.position.y = 0.95 + Math.sin(t * 0.6) * 0.05;
+    shards.forEach((s, i) => {
+      s.rotation.set(t * (0.3 + i * 0.07), t * (0.4 - i * 0.05), 0);
+      s.position.y = (s.userData.base as number) + Math.sin(t * 0.7 + i * 1.7) * 0.08;
+    });
+    particles.rotation.y = t * 0.025;
   };
   update(1.2);
 
@@ -282,7 +413,7 @@ export const buildServiceObject = (kind: ServiceObject, m: Mats = materials()): 
       [0.9, -0.6, 0.35],
     ];
     pts.forEach(([x, y, z], i) => {
-      const cube = new Mesh(new RoundedBoxGeometry(0.78, 0.78, 0.78, 4, 0.12), i === 3 ? m.accent : m.chrome);
+      const cube = new Mesh(new RoundedBoxGeometry(0.78, 0.78, 0.78, 4, 0.12), i === 3 ? m.accent : i === 1 ? m.violet : m.chrome);
       cube.position.set(x, y, z);
       cube.rotation.set(0.5 + i * 0.3, 0.7 + i * 0.4, 0.1 * i);
       g.add(cube);
@@ -356,7 +487,7 @@ export const buildServiceObject = (kind: ServiceObject, m: Mats = materials()): 
     }
     const orbit = new Mesh(new TorusGeometry(1.65, 0.022, 12, 160), m.chrome);
     orbit.rotation.set(Math.PI / 2.4, 0.3, 0);
-    const sat = new Mesh(new SphereGeometry(0.09, 20, 20), m.accent);
+    const sat = new Mesh(new SphereGeometry(0.09, 20, 20), m.violet);
     sat.position.set(1.65, 0, 0);
     orbit.add(sat);
     g.add(sphere, lines, orbit);
@@ -374,7 +505,7 @@ export const buildServiceObject = (kind: ServiceObject, m: Mats = materials()): 
     g.add(new Mesh(new TubeGeometry(curve, 120, 0.05, 12, false), m.satin));
     [0, 0.34, 0.66, 1].forEach((t, i) => {
       const p = curve.getPoint(t);
-      const n = new Mesh(new RoundedBoxGeometry(0.46, 0.46, 0.46, 4, 0.1), i === 2 ? m.accent : m.chrome);
+      const n = new Mesh(new RoundedBoxGeometry(0.46, 0.46, 0.46, 4, 0.1), i === 2 ? m.accent : i === 0 ? m.violet : m.chrome);
       n.position.copy(p);
       n.rotation.set(0.6, 0.6 + i * 0.3, 0);
       g.add(n);

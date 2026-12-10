@@ -263,3 +263,125 @@ This round refined the round-1 site; it was not a rebuild. Routes, the contact f
 6. **Not yet measured:** Lighthouse and real-device GPU performance (only SwiftShader was available here). The runtime pauses when off-screen and caps DPR, but test it on a low-end laptop.
 7. **OG image:** `public/og-image.png` was regenerated in round 1. It could be refreshed with the new 3D centerpiece.
 8. **Contact endpoint:** set `VITE_CONTACT_ENDPOINT` in the hosting environment to enable direct submission.
+
+---
+
+# Round 3: Dark futuristic transformation & motion upgrade
+
+_Date: 2026-12-08 · Branch: `claude/youthful-einstein-cp4ti7`, based on `main` @ 63b3a4b. Audit: "Audit 3" in [`ATHERIN_UI_AUDIT.md`](ATHERIN_UI_AUDIT.md)._
+
+## R3.1 Summary
+
+The site is now **dark-first**. This was a change to the visual layer, not a rebuild. Routes, the contact form logic (endpoint POST, honest email/WhatsApp handoff, honeypot, prefill), plan → contact prefill, data files, legacy anchor redirects and the WebGL fallback strategy are all unchanged.
+
+The transformation goes beyond the background colour:
+
+- a new token system
+- experimental typography (oversized uppercase, editorial serif italics, animated gradient text)
+- a re-lit 3D scene with coloured reflections
+- a motion system: ambient, scroll-linked and interactive
+- a distinct layout for each homepage section
+
+**No new npm dependencies.** One Google Fonts family was added (Instrument Serif, italic only).
+
+**References:** web.programming-hero.com and finite.global were unreachable from the build environment (DNS blocked). The direction follows the brief's description of them, and nothing was copied.
+
+## R3.2 Design system
+
+| Token group | Values |
+| --- | --- |
+| `night` surfaces | 900 #09090D (canvas) · 800 #111116 (sections) · 700 #17171F (cards) · 600 #20202A (elevated) · 500 #30303B (border) · 950 #060609 (footer) |
+| `mist` text | 100 #F5F5F7 · 300 #A3A3B0 · 400 #8B8B98 (small muted text, ≥5.2:1 on cards) · 500 #737380 (decorative or large text only: 4.25:1) |
+| `flare` accent | 500 #FF743D (7.4:1 on canvas) plus 300–700 ramp |
+| `aura` gradient stops | orange #FF743D · pink #FF4F9A · violet #8F6BFF · electric blue #3D8BFF (used sparingly) |
+| Gradient presets | `.text-gradient` (animated orange→pink→violet), `-warm`, `-cool`, `-silver`; `.btn-aura`; `.border-aura` (1px gradient edge) |
+| Surfaces & glow | `.surface`, `.surface-raised`, `.glass-panel` (dark glass), `.spotlight` (cursor-tracked glowing border + inner light), shadows `soft / lift / panel / flare / violet / aura` |
+| Type | Inter Tight 500–800 display, Inter body, JetBrains Mono labels, **Instrument Serif italic** for selected keywords. New `display-mega` (hero, up to 10.5rem) and a larger `display-2xl / xl / lg` scale |
+| Motion | `--ease-out` / `--ease-in-out`, `--dur-fast / dur / dur-slow`. Keyframes: line-rise, enter, gradient-pan, orb-drift, grid-drift, marquee, page-enter, scan, ping |
+
+**Contrast decisions:**
+- Gradient buttons use **dark text**. White on #FF743D is only 2.6:1, while #09090D on every gradient stop is ≥5.4:1.
+- Small muted text uses `mist-400`. #737380 is reserved for large or decorative text.
+
+## R3.3 3D
+
+- **Scene re-lit for a dark stage** (`src/three/scene.ts`). A custom "aura studio" environment (a dark room with emissive orange, violet, pink, white and blue softboxes) is rendered once into a PMREM map. Chrome surfaces pick up coloured reflections at no per-frame cost. Orange and violet rim lights were added.
+- **New hero centerpiece:**
+  - mirror-chrome sphere
+  - geodesic network shell with orange and violet data nodes
+  - a chrome ring, an aura-gradient ring and a hairline ring
+  - glowing satellites
+  - four floating iridescent glass and chrome shards
+  - a 280-point colour particle field (deterministic seed, so the poster and the live scene match)
+- `minimal` variant (no shards or particles) for the CTA still. Service objects keep their geometry and gain violet accents.
+- **Same delivery strategy as round 2.** The live runtime loads only on capable desktops (WebGL2, fine pointer, ≥1024 px, no reduced motion, ≥4 GB, ≥4 cores, no Save-Data), renders only while in view, and caps DPR at 1.75. Everywhere else a WebP poster is shown.
+  - The hero renders `HeroStage` twice (desktop, behind the type; mobile, in flow). The mobile copy is `interactive={false}`, so WebGL can never mount twice.
+- All stills were re-rendered with `scripts/render-3d/render.mjs`: hero 88 KB, core 75 KB, services 20–43 KB each.
+
+## R3.4 Motion system
+
+| Layer | Implementation | Reduced motion |
+| --- | --- | --- |
+| Headline entrance | `.line-mask` masked line rise, staggered via `--d`; `.enter` blur/lift for support copy | Final state immediately |
+| Gradient text | Slow `gradient-pan` on `.text-gradient` | Static |
+| Ambient | `.orb` radial-gradient orbs drifting (no blur filter), `.grid-drift` moving grid, SVG network with travelling data packets (SMIL `animateMotion`) and pulsing nodes, static film grain | Static / packets removed |
+| Cursor | One passive `pointermove` listener (`useAmbientPointer`, rAF-batched) drives the fixed cursor light (`--cx/--cy`) and `.spotlight` card borders (`--mx/--my`). Fine pointers only | Cursor light off |
+| Scroll-linked | `useScrollProgress` writes `--p` (0→1, IntersectionObserver-gated, rAF): hero parallax and scale on the 3D and the headline, `ScrubText` word-by-word manifesto, process timeline fill and step activation, CTA core rising | `--p` pinned to 1, `.parallax` disabled |
+| Reveals | `Reveal` gained `variant="blur"` and `"scale"`; staggered card entrances | Visible immediately |
+| Interaction | Magnetic CTAs, tilt cards, spotlight borders, rotating arrow badges, gradient sweep on list rows, hover-preview capability index, marquee pause on hover | Tilt and magnetic off |
+| Navigation | `.page-enter` keyed on the route | Instant |
+
+## R3.5 Sections
+
+1. **Navbar:** transparent over the hero, dark glass after scrolling; hover pills; glowing active dot; dark mega-menu; gradient "Start a Project" CTA.
+2. **Hero:**
+   - "WE BUILD / WHAT'S NEXT." in `display-mega` uppercase, with the second line in the animated gradient.
+   - The 3D centerpiece sits behind the type and moves with parallax on scroll.
+   - The subheadline "Engineering the *future* of digital experiences." uses a serif-italic gradient keyword.
+   - Dark glass terminal, SSL and domain panels; three drifting orbs; a network horizon; the service index.
+3. **Services:** bento of spotlight-glow tilt cards. Each discipline has its own light colour, and the featured enterprise card has a gradient edge.
+4. **Why Atherin:**
+   - A scroll-scrubbed manifesto: "We don't ship templates. We engineer software around how your business actually works — secure, scalable and built to last." It restates the existing value props.
+   - Numbered value rows with a gradient sweep.
+   - The gradient-edged "Secure by design" console.
+5. **Technology:** two counter-scrolling logo marquees with edge fades, plus a grouped text index. The index is the accessible source, so the marquee is `aria-hidden`.
+6. **Portfolio:** no projects exist, so the section is an **interactive capability index**: large type rows with a sticky lit 3D preview that swaps on hover or focus, plus the honest "Request case studies" panel. The editorial `ProjectCard` layout takes over automatically once real projects are added.
+7. **Process:** sticky heading beside a vertical timeline whose gradient line fills as you scroll; each step's node and title light up as the line reaches it.
+8. **CTA:** "Have an idea? / Let's *engineer* it." at `display-2xl`, an aura light pool, a grid horizon and the chrome core rising on scroll.
+9. **Footer:** minimal four-column layout on #060609 with a giant fading uppercase wordmark and a soft violet/orange glow.
+
+**Inner pages:**
+- `PageHero` uses the masked h1 reveal, an aura orb tinted per page (Pricing blue, Portfolio violet, Contact pink) and a lit 3D object.
+- Every page, the form, the plan cards (gradient-edged featured plan), the FAQ and the 404 were converted to the dark system.
+- **Open Graph image** regenerated in the new identity: 1200×630, 128 KB.
+
+## R3.6 Bugs found & fixed in this round
+
+- **Mobile menu toggle could not close (a regression I introduced in round 2).** On hover-capable devices narrower than 1024 px, clicking X kept the menu open, because the dropdown fix had also been applied to the mobile toggle. Restored to a plain toggle.
+- **Hash scroll drift.** Web fonts loading during a smooth scroll to `/#faq` shifted the target by about 125 px. The scroll manager now re-aligns once after 900 ms if the target has drifted by more than 24 px.
+- An ambiguous Tailwind class (`duration-[1200ms]`) and a react-refresh lint warning (the colour map is now in `src/lib/group-hue.ts`).
+
+## R3.7 Test results (production build, `vite preview`)
+
+| Check | Result |
+| --- | --- |
+| `tsc --noEmit` | ✅ 0 errors |
+| `npm run build` | ✅ main JS 304 KB (≈98 KB gz); CSS 103 KB; `hero-runtime` 547 KB (≈137 KB gz), lazy and desktop-only |
+| `npm run lint` | ✅ 0 errors (the 7 pre-existing shadcn react-refresh warnings) |
+| 7 routes × 1440 / 820 / 375 | ✅ no console or page errors, no failed requests, no 4xx/5xx, no broken images, **no horizontal overflow** |
+| Functional (22 checks) | ✅ all pass (menus, Services dropdown keyboard/Escape/focus return, mobile Services, legacy anchors, deep links, FAQ, plan prefill, validation, email/WhatsApp handoff) |
+| Contact endpoint mode (mocked 500 / 200) | ✅ real error on 500, success only on 2xx, JSON payload |
+| axe-core WCAG 2 A/AA, all routes | ✅ 0 violations |
+| Reduced motion | ✅ no WebGL chunk, all content visible, headline and reveals at their final state |
+| WebGL gating | ✅ loads on desktop; not on reduced motion or a 375 px touch device |
+| Layout shift (home) | ✅ CLS 0.0008 desktop, 0 mobile |
+| Visual review | Desktop scroll-through screenshots of every home section, full-page desktop / tablet / mobile for all routes, open dropdown, open mobile menu, reduced-motion hero |
+
+## R3.8 Remaining issues & owner actions
+
+1. **Logo:** the light wordmark with its violet mark now sits inside the palette. A version tuned to the orange→violet gradient is optional.
+2. **Portfolio and testimonials:** these stay empty until genuine entries are added in `src/data/projects.ts` and `testimonials.ts`. The capability index is shown until then.
+3. **Copy:** the manifesto line and the hero copy follow the brief and the existing value props. The owner should confirm the tone.
+4. **Performance on real hardware:** only SwiftShader (software GL) was available here. Check the live hero on a low-end laptop and run Lighthouse. The ambient layers are CSS-only, but the fixed grain overlay and the backdrop blur on the header and glass panels are the costliest; remove `.grain` first if a device struggles.
+5. **Reference sites:** not reviewed (unreachable). A comparison pass is still worth doing.
+6. **Social links:** none configured in `site.ts`, so none are shown.

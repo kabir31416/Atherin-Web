@@ -15,7 +15,7 @@ const FAQSection = () => (
           description={
             <>
               Looking for hosting or domain answers? See the{" "}
-              <Link to="/pricing#hosting-faq" className="font-medium text-ink-900 underline underline-offset-4">
+              <Link to="/pricing#hosting-faq" className="font-medium text-mist-100 underline underline-offset-4">
                 hosting FAQ
               </Link>
               .

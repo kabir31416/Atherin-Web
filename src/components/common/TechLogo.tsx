@@ -6,7 +6,7 @@ const TechLogo = ({ name, className }: { name: string; className?: string }) => 
   const path = techLogos[name];
   if (!path) {
     return (
-      <span className={cn("flex items-center justify-center font-mono text-[11px] font-medium uppercase tracking-wider", className, "text-silver-500")} aria-hidden="true">
+      <span className={cn("flex items-center justify-center font-mono text-[11px] font-medium uppercase tracking-wider", className, "text-mist-400")} aria-hidden="true">
         {name.slice(0, 2)}
       </span>
     );

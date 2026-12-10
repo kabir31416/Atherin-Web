@@ -32,7 +32,7 @@ interface FormValues {
 }
 
 const fieldClass =
-  "w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-[15px] text-ink-900 placeholder:text-silver-500 transition-[border-color,box-shadow] focus:border-ink-900 focus:outline-none focus:ring-4 focus:ring-ember-500/15";
+  "w-full rounded-xl border border-white/15 bg-night-700 px-4 py-3 text-[15px] text-mist-100 placeholder:text-mist-500 transition-[border-color,box-shadow] focus:border-flare-500 focus:outline-none focus:ring-4 focus:ring-flare-500/15";
 
 const composeText = (v: FormValues) =>
   [
@@ -105,8 +105,8 @@ const ContactForm = () => {
   if (status.kind === "sent") {
     return (
       <div className="surface flex flex-col items-start gap-4 p-8 sm:p-10" role="status">
-        <CheckCircle2 className="h-10 w-10 text-ember-600" aria-hidden="true" />
-        <h3 className="text-2xl text-ink-900">Thank you — your message has been sent.</h3>
+        <CheckCircle2 className="h-10 w-10 text-flare-400" aria-hidden="true" />
+        <h3 className="text-2xl text-mist-100">Thank you — your message has been sent.</h3>
         <p className="text-muted-foreground">We'll review your project details and reply to the email address you provided.</p>
         <Button variant="outline" onClick={() => setStatus({ kind: "idle" })}>
           Send another message
@@ -119,25 +119,25 @@ const ContactForm = () => {
     <form ref={formRef} onSubmit={onSubmit} className="surface relative p-6 sm:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-name" className="text-sm font-medium text-ink-900">
-            Full name <span className="text-ember" aria-hidden="true">*</span>
+          <label htmlFor="cf-name" className="text-sm font-medium text-mist-100">
+            Full name <span className="text-flare-400" aria-hidden="true">*</span>
           </label>
           <input id="cf-name" name="name" required autoComplete="name" className={fieldClass} placeholder="Your name" />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-email" className="text-sm font-medium text-ink-900">
-            Email <span className="text-ember" aria-hidden="true">*</span>
+          <label htmlFor="cf-email" className="text-sm font-medium text-mist-100">
+            Email <span className="text-flare-400" aria-hidden="true">*</span>
           </label>
           <input id="cf-email" name="email" type="email" required autoComplete="email" className={fieldClass} placeholder="you@company.com" />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-phone" className="text-sm font-medium text-ink-900">
-            Phone / WhatsApp <span className="font-normal text-silver-500">(optional)</span>
+          <label htmlFor="cf-phone" className="text-sm font-medium text-mist-100">
+            Phone / WhatsApp <span className="font-normal text-mist-400">(optional)</span>
           </label>
           <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className={fieldClass} placeholder="+880…" />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-service" className="text-sm font-medium text-ink-900">
+          <label htmlFor="cf-service" className="text-sm font-medium text-mist-100">
             What do you need?
           </label>
           <div className="relative">
@@ -154,14 +154,14 @@ const ContactForm = () => {
                 </option>
               ))}
             </select>
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-silver-500" aria-hidden="true">
+            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-mist-400" aria-hidden="true">
               ▾
             </span>
           </div>
         </div>
         <div className="flex flex-col gap-2 sm:col-span-2">
-          <label htmlFor="cf-message" className="text-sm font-medium text-ink-900">
-            Project details <span className="text-ember" aria-hidden="true">*</span>
+          <label htmlFor="cf-message" className="text-sm font-medium text-mist-100">
+            Project details <span className="text-flare-400" aria-hidden="true">*</span>
           </label>
           <textarea
             id="cf-message"
@@ -183,8 +183,8 @@ const ContactForm = () => {
 
       <div aria-live="polite" className="mt-6 empty:hidden">
         {status.kind === "handoff" && (
-          <p className="flex gap-3 rounded-xl bg-paper-100 p-4 text-sm text-ink-800">
-            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-ember-600" aria-hidden="true" />
+          <p className="flex gap-3 rounded-xl bg-night-800 p-4 text-sm text-mist-200">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-flare-400" aria-hidden="true" />
             {status.channel === "email" ? (
               <span>
                 Your email app should now open with your message ready to send. If it didn't, email us directly at{" "}
@@ -225,7 +225,7 @@ const ContactForm = () => {
         </Button>
       </div>
       {!CONTACT_ENDPOINT && (
-        <p className="mt-4 text-xs leading-relaxed text-silver-500">
+        <p className="mt-4 text-xs leading-relaxed text-mist-400">
           Your message is sent from your own email or WhatsApp app to {site.contact.email} — nothing is stored on this website.
         </p>
       )}

@@ -23,12 +23,13 @@ const canRunWebGL = () => {
   }
 };
 
-const HeroStage = ({ className }: { className?: string }) => {
+/** `interactive={false}` never loads WebGL (poster only). */
+const HeroStage = ({ className, interactive = true }: { className?: string; interactive?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
-    if (!canRunWebGL()) return;
+    if (!interactive || !canRunWebGL()) return;
     let disposed = false;
     let handle: { dispose: () => void } | undefined;
 
@@ -50,7 +51,7 @@ const HeroStage = ({ className }: { className?: string }) => {
       disposed = true;
       handle?.dispose();
     };
-  }, []);
+  }, [interactive]);
 
   return (
     <div className={cn("relative aspect-square w-full", className)} aria-hidden="true">
