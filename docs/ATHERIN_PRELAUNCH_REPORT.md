@@ -31,9 +31,9 @@ The audit covered the homepage, About page, Team, footer and navigation, using s
 
 ### Brand stage
 
-- A centred, oversized outlined **ATHERIN** wordmark: transparent fill, 1.5–2 px stroke, and a slow violet/orange light sweep.
-- Size: `clamp(3.25rem, 16vw, 10rem)`, roughly half the container width on desktop.
-- An earlier version placed the logo tile beside the wordmark. That tile was removed at the owner's request, so the brand stage is text only.
+- A centred, oversized lowercase **atherin** wordmark in solid silver-white text, with a slow violet/orange light sweep across it.
+- Size: `clamp(3.25rem, 16vw, 10rem)`.
+- Earlier versions used a logo tile and outlined text. At the owner's request, the logo was removed and the text made solid.
 
 ### Atmosphere
 
@@ -43,7 +43,7 @@ The audit covered the homepage, About page, Team, footer and navigation, using s
 
 ### Columns
 
-1. **Contact:** email (`mailto:`), phone (`tel:`) and address, all from `src/data/site.ts`. Below them, a **"Let's talk."** inquiry card with *Start a Project* (`/contact`) and *WhatsApp* buttons.
+1. **Contact:** email (`mailto:`), phone (`tel:`) and address, all from `src/data/site.ts`. The "Let's talk." inquiry card was later removed at the owner's request.
 2. **Company:** About Atherin, Our Team, Portfolio, Pricing, Contact. **Careers is omitted** because the site has no careers page.
 3. **Services:** Web Development, App Development, Custom Software, WordPress Development, Domain & Hosting, Business Automation. Each links to an existing `/services#…` anchor; all anchors are verified.
 4. **Social & Resources:** social icons render only for profiles that have a URL in `site.socials`. All are currently empty, so the column is titled "Resources" and lists Developer Lab, Client Area and Hosting FAQ.
