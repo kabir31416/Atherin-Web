@@ -31,10 +31,9 @@ The audit covered the homepage, About page, Team, footer and navigation, using s
 
 ### Brand stage
 
-- Uses the **existing logo mark** (`public/favicon.png`, the violet "a." tile) in a rounded container with a violet halo.
-- Beside it is an oversized outlined **ATHERIN** wordmark: transparent fill and 1.5–2 px stroke, plus a slow violet/orange light sweep.
-- The wordmark is sized fluidly so it always fills the row beside the logo, from 375 px up to the 1320 px container.
-- No replacement logo was created.
+- A centred, oversized outlined **ATHERIN** wordmark: transparent fill, 1.5–2 px stroke, and a slow violet/orange light sweep.
+- Size: `clamp(3.25rem, 16vw, 10rem)`, roughly half the container width on desktop.
+- An earlier version placed the logo tile beside the wordmark. That tile was removed at the owner's request, so the brand stage is text only.
 
 ### Atmosphere
 

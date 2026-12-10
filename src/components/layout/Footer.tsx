@@ -74,29 +74,12 @@ const Footer = () => {
       <div className="container-site pb-10 pt-16 sm:pt-24">
         {/* ── Brand stage ─────────────────────────────────────────── */}
         <Reveal variant="scale" className="relative">
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-8 lg:gap-10">
-            <Link to="/" aria-label="Atherin — home" className="footer-mark group relative shrink-0">
-              <span className="absolute -inset-6 rounded-[44px] bg-aura-violet/25 blur-2xl transition-opacity duration-700 group-hover:opacity-100 sm:opacity-80" aria-hidden="true" />
-              <span className="relative block overflow-hidden rounded-[26px] border border-white/15 shadow-violet sm:rounded-[32px]">
-                <img
-                  src="/favicon.png"
-                  alt="Atherin logo"
-                  width={289}
-                  height={289}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-24 w-24 transition-transform duration-700 ease-out-expo group-hover:scale-105 sm:h-32 sm:w-32 lg:h-[164px] lg:w-[164px] xl:h-[184px] xl:w-[184px]"
-                />
-                <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(140deg,rgba(255,255,255,0.28),transparent_45%)]" aria-hidden="true" />
-              </span>
-            </Link>
-            <p
-              className="footer-wordmark select-none whitespace-nowrap text-center font-display font-extrabold uppercase leading-[0.8] tracking-[-0.055em] sm:text-left"
-              aria-hidden="true"
-            >
-              Atherin
-            </p>
-          </div>
+          <p
+            className="footer-wordmark select-none whitespace-nowrap text-center font-display font-extrabold uppercase leading-[0.8] tracking-[-0.055em]"
+            aria-hidden="true"
+          >
+            Atherin
+          </p>
           <div className="mt-10 flex flex-col gap-4 border-y border-white/[0.07] py-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-[15px] leading-relaxed text-mist-300">
               Software development and digital technology partner — websites, apps, custom software and the infrastructure to run them.
