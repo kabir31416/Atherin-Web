@@ -1,10 +1,12 @@
-import { Compass, Eye, Gem, Handshake, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, Eye, Gem, Handshake, ShieldCheck, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import CTASection from "@/components/common/CTASection";
 import PageHero from "@/components/common/PageHero";
 import Reveal from "@/components/common/Reveal";
 import SectionHeading from "@/components/common/SectionHeading";
 import { processSteps, valueProps } from "@/data/process";
 import { site } from "@/data/site";
+import { team } from "@/data/team";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 const values = [
@@ -110,6 +112,40 @@ const About = () => {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="pb-24 sm:pb-32" aria-labelledby="team-teaser-title">
+        <div className="container-site">
+          <Reveal>
+            <Link
+              to="/team"
+              className="spotlight group flex flex-col gap-8 overflow-hidden rounded-[32px] border border-white/[0.08] bg-night-800 p-7 transition-colors duration-500 hover:border-white/[0.14] sm:p-10 md:flex-row md:items-center md:justify-between"
+            >
+              <div className="relative z-[2]">
+                <span className="eyebrow">
+                  <span className="eyebrow-dot" aria-hidden="true" />
+                  Our team
+                </span>
+                <h2 id="team-teaser-title" className="mt-5 text-display-lg font-semibold text-mist-100">
+                  Meet the <em className="text-gradient pr-1 font-serif font-normal italic">minds</em> behind Atherin.
+                </h2>
+              </div>
+              <div className="relative z-[2] flex items-center gap-6">
+                <ul className="flex -space-x-4" aria-hidden="true">
+                  {team.slice(0, 4).map((m) => (
+                    <li key={m.id} className="h-14 w-14 overflow-hidden rounded-full border-2 border-night-800 bg-night-700 sm:h-16 sm:w-16">
+                      <img src={m.image.srcSm} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0" style={{ objectPosition: m.image.position }} />
+                    </li>
+                  ))}
+                </ul>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist-100 text-night-900 transition-transform duration-500 group-hover:translate-x-1">
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  <span className="sr-only">Meet the team</span>
+                </span>
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </section>
 
