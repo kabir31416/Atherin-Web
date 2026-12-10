@@ -6,4 +6,33 @@
   <url><loc>https://atherin.cc/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://atherin.cc/about</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://atherin.cc/contact</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://atherin.cc/tools</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://atherin.cc/tools/json-formatter</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/regex-tester</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/base64</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/url-encoder</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/html-entities</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/diff-checker</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/uuid-generator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/timestamp-converter</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/jwt-decoder</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/hash-generator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/password-generator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/password-strength</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/meta-tags</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/robots-txt</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/sitemap-checker</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/redirect-checker</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/security-headers</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/ssl-checker</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/dns-lookup</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/email-auth</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/csp-generator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/my-ip</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/whois</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/subnet-calculator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/color-converter</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/gradient-generator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/box-shadow</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://atherin.cc/tools/qr-code</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
