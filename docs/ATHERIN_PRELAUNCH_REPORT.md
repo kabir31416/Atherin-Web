@@ -64,7 +64,7 @@ The audit covered the homepage, About page, Team, footer and navigation, using s
 
 | Piece | File | Notes |
 | --- | --- | --- |
-| Data (single source) | `src/data/team.ts` | Name, role, intro, bio paragraphs, expertise, image paths (`src` 800 px plus `srcSm` 480 px, alt, object-position), socials and accent per member. `teamIsPlaceholder` toggles the on-page notice. |
+| Data (single source) | `src/data/team.ts` | The real team: name, role, intro, bio paragraphs, expertise, optional photo (`src`, optional `srcSm`, alt, object-position), socials and accent per member. Members without a photo show an initials monogram (`TeamPortrait.tsx`). |
 | Hero | `src/components/team/TeamHero.tsx` | "The *Minds* Behind Atherin." with masked line reveal. Right side: a portrait constellation of four organic frames (arch, circle, rounded rectangle, pill) linked by flowing dashed lines and glowing junctions, each at its own parallax depth, plus the existing 3D core, rising particles, network map and aura orbs. Below: a slow marquee with the alternative line "Different minds · One vision · …". |
 | Showcase | `TeamShowcase.tsx` and `TeamCard.tsx` | Asymmetric editorial spread on a 12-column grid. Each slot has its own position, stagger offset, frame shape and proportion (arch, leaf, landscape, cut corner), and parallax depth. Staggered reveal on entry. |
 | Card interaction | `TeamCard.tsx` and `src/index.css` (`.team-*`) | Hover or focus: monochrome portrait turns to colour with a slow zoom, a rotating gradient border, accent light behind the card, card lift, the arrow rotates, and expertise tags slide up over the image. **Touch devices** show the portraits in colour and the tags below the card permanently, so nothing depends on hover. The whole card is one button that opens the profile. |
@@ -72,30 +72,28 @@ The audit covered the homepage, About page, Team, footer and navigation, using s
 | Philosophy | `TeamPhilosophy.tsx` | "Built by *curious* minds." with a scroll-scrubbed statement. A diagram of Design, Engineering and Problem-solving as nodes, with flowing packets around the 3D core, plus three explanation cards. No statistics or achievements. |
 | Closing CTA | `Team.tsx` | "Want to build something *great* together?" with **Start a Project** linking to `/contact`. Reuses `CTASection`, which gained an optional `ctaLabel` prop. |
 
-## 4. Placeholder assets and content to replace before launch
+## 4. Team content and remaining content
 
-> ⚠️ **The six team members are demo placeholders.** They are not real Atherin employees. While `teamIsPlaceholder` is `true`, the page and each profile say so.
+All six team profiles are real Atherin team members. The demo profiles and stock photos have been removed.
 
-| Item | Where | How to replace |
+| # | Name | Role |
 | --- | --- | --- |
-| Six names, roles, intros, bios and expertise lists | `src/data/team.ts` | Edit each entry. Add or remove entries freely; the layout reuses its six slots. |
-| Six portraits | `public/team/member-0N.webp` (800×1000) and `member-0N-sm.webp` (480×600) | Replace with real photos at the same 4:5 ratio, keeping the file names or updating `image.src` / `image.srcSm`. Adjust `image.position` if a face sits off-centre. |
+| 01 | Sahariar Kabir | Founder · MERN Stack Developer |
+| 02 | Sohanur Islam Shuvo | AI Engineer |
+| 03 | Md. Juyel Rana | Software Engineer |
+| 04 | Saud Khan | Network Engineer |
+| 05 | Md. Saiful Islam | Advisor · Dentist |
+| 06 | Murad Hasan | SEO Specialist |
+
+The biographies describe each person's role and responsibilities at Atherin. They contain no invented employers, years of experience or achievements; edit them freely in `src/data/team.ts`.
+
+| Item | Where | How |
+| --- | --- | --- |
+| Team photos | `public/team/` + each member's `image` in `src/data/team.ts` | Add a 4:5 portrait (about 800×1000 px, WebP or JPG), then set, for example, `image: { src: "/team/sahariar-kabir.webp", alt: "Sahariar Kabir", position: "50% 25%" }`. Until then, the member shows an initials monogram in their accent colour. |
 | Member social links | `src/data/team.ts` → `socials[].href` | Empty links are hidden. Fill in real URLs only. |
-| Placeholder notice | `teamIsPlaceholder` in `src/data/team.ts` | Set it to `false` once all profiles are real. |
-| Company social profiles | `src/data/site.ts` → `socials` | All are currently empty, so the footer shows none. Add real Facebook, LinkedIn, GitHub and Instagram URLs to make them appear. |
+| Company social profiles | `src/data/site.ts` → `socials` | All are currently empty, so the footer shows none. |
 | Portfolio projects, testimonials | `src/data/projects.ts`, `src/data/testimonials.ts` | Both are empty, so their sections stay hidden. Add genuine entries only. |
-| Privacy Policy, Terms | `src/pages/Privacy.tsx`, `src/pages/Terms.tsx` | Written to match what the site actually does (no trackers; Google Fonts; the contact form hand-off; how the Developer Lab handles data; local storage). **Have both reviewed by a legal adviser** and update them whenever data handling changes. |
-
-**Demo portrait credits.** These are Unsplash photos used under the Unsplash License, for temporary use. Members 01–06 come from these Unsplash photo IDs:
-
-1. `1560250097-0b93528c311a`
-2. `1506794778202-cad84cf45f1d`
-3. `1534528741775-53994a69daeb`
-4. `1557862921-37829c790f19`
-5. `1531123897727-8f129e1688ce`
-6. `1507003211169-0a1dd7228f2d`
-
-They were cropped to 4:5 and converted to WebP at 7–78 KB each.
+| Privacy Policy, Terms | `src/pages/Privacy.tsx`, `src/pages/Terms.tsx` | Have both reviewed by a legal adviser. |
 
 ## 5. Routes
 
@@ -141,7 +139,7 @@ It then opens every internal link found and checks that the route isn't a 404 an
 
 ## 9. Remaining launch tasks
 
-1. Replace the six placeholder team profiles and portraits, then set `teamIsPlaceholder = false`.
+1. Add the team photos to `public/team/` and set each member's `image` in `src/data/team.ts`.
 2. Add the real company social profile URLs in `src/data/site.ts`.
 3. Have the Privacy Policy and Terms reviewed by a legal adviser.
 4. Deploy the Developer Lab API (`npm run lab:start` behind the web server, see `docs/ATHERIN_DEVELOPER_LAB.md`). Without it, the Lab's domain tools show "API unavailable"; the browser tools still work.

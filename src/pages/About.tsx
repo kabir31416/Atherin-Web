@@ -7,6 +7,7 @@ import SectionHeading from "@/components/common/SectionHeading";
 import { processSteps, valueProps } from "@/data/process";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
+import TeamPortrait from "@/components/team/TeamPortrait";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 const values = [
@@ -134,8 +135,8 @@ const About = () => {
               <div className="relative z-[2] flex items-center gap-6">
                 <ul className="flex -space-x-4" aria-hidden="true">
                   {team.slice(0, 4).map((m) => (
-                    <li key={m.id} className="h-14 w-14 overflow-hidden rounded-full border-2 border-night-800 bg-night-700 sm:h-16 sm:w-16">
-                      <img src={m.image.srcSm} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0" style={{ objectPosition: m.image.position }} />
+                    <li key={m.id} className="relative h-14 w-14 overflow-hidden rounded-full border-2 border-night-800 bg-night-700 sm:h-16 sm:w-16">
+                      <TeamPortrait member={m} decorative className="grayscale transition duration-500 group-hover:grayscale-0" />
                     </li>
                   ))}
                 </ul>
