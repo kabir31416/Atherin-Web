@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Reveal from "@/components/common/Reveal";
 import SocialIcon from "@/components/common/SocialIcon";
-import { site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
 
 /** Footer link lists. Every target is an existing route or section anchor. */
 const companyLinks = [
@@ -75,10 +75,10 @@ const Footer = () => {
         {/* ── Brand stage ─────────────────────────────────────────── */}
         <Reveal variant="scale" className="relative">
           <p
-            className="footer-wordmark select-none whitespace-nowrap text-center font-display font-extrabold uppercase leading-[0.8] tracking-[-0.055em]"
+            className="footer-wordmark select-none whitespace-nowrap pb-[0.06em] text-center font-display font-extrabold leading-none tracking-[-0.055em]"
             aria-hidden="true"
           >
-            Atherin
+            atherin
           </p>
           <div className="mt-10 flex flex-col gap-4 border-y border-white/[0.07] py-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-[15px] leading-relaxed text-mist-300">
@@ -123,42 +123,6 @@ const Footer = () => {
                 </address>
               </li>
             </ul>
-
-            {/* Inquiry card */}
-            <div className="relative mt-8 overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-800 p-6 shadow-lift sm:p-7">
-              <div
-                className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full"
-                style={{ background: "radial-gradient(closest-side, rgba(143,107,255,0.35), rgba(255,116,61,0.12) 60%, transparent)" }}
-                aria-hidden="true"
-              />
-              <div className="relative flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#FF743D,#FF4F9A_55%,#8F6BFF)] text-white shadow-aura">
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-mist-100">Let&rsquo;s talk.</p>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-mist-300">Have a project in mind? Tell us what you want to build and we&rsquo;ll help you plan it.</p>
-                </div>
-              </div>
-              <div className="relative mt-6 flex flex-col gap-2.5 sm:flex-row">
-                <Link
-                  to="/contact"
-                  className="btn-aura inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold text-night-900 transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  Start a Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href={whatsappLink("Hi Atherin, I'd like to discuss a project.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.12] px-5 text-[14px] font-medium text-mist-100 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* 02 Company */}
