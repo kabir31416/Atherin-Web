@@ -20,8 +20,9 @@ npm run dev       # http://localhost:8080
 npm run build     # production build in dist/
 npm run preview   # serve the build
 npm run lint
-npm test          # unit tests (Lab libraries + Lab API security tests)
+npm test          # unit tests (Lab libraries, Lab API and Panel API security tests)
 npm run lab:server  # Developer Lab API on 127.0.0.1:8787 (dev mode, allows localhost origins)
+npm run panel:server  # Panel API on 127.0.0.1:8788 (dev mode)
 ```
 
 ## Editing content
@@ -76,12 +77,28 @@ tools).
 Full details: [`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md) ·
 [`docs/ATHERIN_PRELAUNCH_REPORT.md`](docs/ATHERIN_PRELAUNCH_REPORT.md).
 
+## Panel (quotations & invoices)
+
+`/panel` is a login-protected management system: clients, quotations, invoices, payments, a
+dashboard, printable A4 documents (Save as PDF), CSV export, admin settings, staff accounts and an
+activity log. Code lives in `src/panel/`, `server/panel/` (zero-dependency Node API on the built-in
+SQLite) and `shared/panel-calc.mjs`.
+
+```sh
+npm run panel:admin -- --email you@example.com --name "Your Name"   # create the first administrator
+npm run panel:server                                              # then npm run dev → /panel
+```
+
+In production run `npm run panel:start` (Node 22.5+) and proxy `/api/panel/` to it over HTTPS.
+Full details: [`docs/ATHERIN_PANEL.md`](docs/ATHERIN_PANEL.md).
+
 ## Routes
 
-`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/team`, `/contact`, `/privacy`, `/terms`, `/tools`, `/tools/<tool>` and a branded 404.
+`/`, `/services`, `/portfolio`, `/pricing`, `/about`, `/team`, `/contact`, `/privacy`, `/terms`, `/tools`, `/tools/<tool>`, `/panel/*` (login-protected, not indexed) and a branded 404.
 The host must serve `index.html` for unknown paths (SPA fallback).
 
 Docs: [`docs/ATHERIN_UI_AUDIT.md`](docs/ATHERIN_UI_AUDIT.md) ·
 [`docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md`](docs/ATHERIN_UI_IMPLEMENTATION_REPORT.md) ·
 [`docs/ATHERIN_DEVELOPER_LAB.md`](docs/ATHERIN_DEVELOPER_LAB.md) ·
-[`docs/ATHERIN_PRELAUNCH_REPORT.md`](docs/ATHERIN_PRELAUNCH_REPORT.md)
+[`docs/ATHERIN_PRELAUNCH_REPORT.md`](docs/ATHERIN_PRELAUNCH_REPORT.md) ·
+[`docs/ATHERIN_PANEL.md`](docs/ATHERIN_PANEL.md)

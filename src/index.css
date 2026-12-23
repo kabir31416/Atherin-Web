@@ -733,3 +733,41 @@
   color: #d6d6de;
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------
+   Atherin Panel — print only the document sheet (Print / Save as PDF)
+------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .panel-root {
+    background: #fff !important;
+  }
+  .panel-root .panel-chrome,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  .panel-root #panel-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .panel-root #panel-main > div {
+    max-width: none !important;
+  }
+  .panel-root .doc-print-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .panel-root .doc-print-area > div {
+    min-width: 0 !important;
+  }
+  .panel-root .grid {
+    display: block !important;
+  }
+  .doc-sheet .grid {
+    display: grid !important;
+  }
+}

@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lab:server": "node server/lab/server.mjs --dev",
-    "lab:start": "node server/lab/server.mjs"
+    "lab:start": "node server/lab/server.mjs",
+    "panel:server": "node --no-warnings=ExperimentalWarning server/panel/server.mjs --dev",
+    "panel:start": "node --no-warnings=ExperimentalWarning server/panel/server.mjs",
+    "panel:admin": "node --no-warnings=ExperimentalWarning server/panel/cli.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
