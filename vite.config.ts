@@ -11,14 +11,16 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
-    // Developer Lab API (run `npm run lab:server` alongside `npm run dev`)
+    // Developer Lab API (`npm run lab:server`) and Panel API (`npm run panel:server`) alongside `npm run dev`
     proxy: {
       "/api/lab": { target: "http://127.0.0.1:8787", changeOrigin: false },
+      "/api/panel": { target: "http://127.0.0.1:8788", changeOrigin: false },
     },
   },
   preview: {
     proxy: {
       "/api/lab": { target: "http://127.0.0.1:8787", changeOrigin: false },
+      "/api/panel": { target: "http://127.0.0.1:8788", changeOrigin: false },
     },
   },
   worker: {

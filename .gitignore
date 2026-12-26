@@ -30,3 +30,9 @@ dist-ssr
 
 # 3D authoring renders (encode to public/3d/*.webp)
 scripts/render-3d/out
+
+# Panel database (never commit client data)
+data/
+*.db
+*.db-wal
+*.db-shm

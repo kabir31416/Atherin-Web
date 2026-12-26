@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import SiteLayout from "@/components/layout/SiteLayout";
 import Index from "./pages/Index";
@@ -17,10 +17,20 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const ToolsLayout = lazy(() => import("./lab/components/ToolsLayout"));
 const Tools = lazy(() => import("./pages/Tools"));
 const ToolPage = lazy(() => import("./pages/ToolPage"));
+// Atherin Panel (login-protected management system; its own shell, outside the site layout)
+const PanelApp = lazy(() => import("./panel/PanelApp"));
 
 const App = () => (
   <BrowserRouter>
     <Routes>
+      <Route
+        path="/panel/*"
+        element={
+          <Suspense fallback={<div className="min-h-screen bg-night-900" />}>
+            <PanelApp />
+          </Suspense>
+        }
+      />
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Index />} />
         <Route path="/services" element={<Services />} />
